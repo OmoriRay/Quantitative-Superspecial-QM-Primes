@@ -1,0 +1,15 @@
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+__pycache__/
+*.pyc
+LOCAL_APPDATA_FONTCONFIG_CACHE/
+/.tectonic-cache/
+/audit/
+/drafts/
+# Two three-byte UTF-8 characters, anchored at the project root.
+/[! -~][! -~][! -~][! -~][! -~][! -~]/

@@ -1,0 +1,29 @@
+{
+  "title": "Quantitative Superspecial Primes for QM Surfaces of Discriminant Six",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "creators": [
+    {
+      "name": "omoriray"
+    }
+  ],
+  "description": "For non-CM quaternionic Jacobians of discriminant six, we prove a lower bound of exp(c log_2(x)/(log_3(x))^2) for the number of rational primes of good superspecial reduction, subject to local and real moduli conditions. The logarithms are iterated. We compute a common binary lattice for odd inert contacts and amplify by varying fundamental discriminants. OpenAI Codex assisted with derivations, literature checks, writing and verification.",
+  "license": "MIT",
+  "keywords": [
+    "superspecial reduction",
+    "quaternionic multiplication",
+    "Shimura curves",
+    "complex multiplication",
+    "binary quadratic forms",
+    "primes in sectors"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/OmoriRay/Quantitative-Superspecial-QM-Primes",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
