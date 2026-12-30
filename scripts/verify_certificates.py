@@ -1,5 +1,6 @@
 """Exact finite certificates. Run from a checkout with standard Python 3.11+."""
 
+import re
 import sys
 from collections import Counter
 from fractions import Fraction as F
@@ -19,17 +20,22 @@ input_mutations = Counter()
 source_bindings = Counter()
 
 
+# Baba--Granath, MPIM 2006-45, printed p. 6. Preserve the v1 probe.
+POLYS = {**base.POLYS, 109: (2**18*3**12*7**12*31**4, 18314519349761523526089682944,
+                             10968775518096466071945031872, (17*41*53)**6)}
+
+
 def check_polys(polys):
-    assert polys and set(polys.keys()) == {13, 37, 61}, (
-        f"POLYS must contain exactly 13, 37, 61; got {list(polys)}")
+    assert polys and set(polys.keys()) == {13, 37, 61, 109}, (
+        f"POLYS must contain exactly 13, 37, 61, 109; got {list(polys)}")
 
 
 def polynomial_mutations():
-    missing = base.POLYS.copy()
+    missing = POLYS.copy()
     del missing[61]
-    empty = base.POLYS.copy()
+    empty = POLYS.copy()
     empty.clear()
-    for damaged in (missing, empty):
+    for damaged in (missing, empty, base.POLYS, {**POLYS, 1: ()}):
         try:
             check_polys(damaged)
         except AssertionError:
@@ -162,13 +168,13 @@ def jacobi(a, b):
 
 
 def single_prime_filter():
-    check_polys(base.POLYS)
-    for ell, f in base.POLYS.items():
+    check_polys(POLYS)
+    for ell, f in POLYS.items():
         accepted = 0
         for d in (1, 2, 4, 9, 27, 81):
-            for n in range(1, 400, 2):
+            for n in range(-399, 400, 2):
                 H = 27*n+16*d
-                if gcd(n, 6*d) > 1 or n*d*H % ell == 0:
+                if n*H <= 0 or gcd(n, 6*d) > 1 or n*d*H % ell == 0:
                     continue
                 if base.valuation(H, 3) % 2:
                     continue
@@ -184,32 +190,36 @@ def single_prime_filter():
                         continue
                     accepted += 1
                     W = sum(c*n**i*d**(len(f)-1-i) for i, c in enumerate(f))
-                    require("single", W > 0 and gcd(W, 6*ell) == 1 and W % 4 == n % 4)
+                    require("single", W*n > 0 and gcd(W, 6*ell) == 1 and abs(W) % 4 == abs(n) % 4)
                     x, y = sign_pair(n, d, ell)
                     certify("single", -1, x*y, 1)
-                    certify("single", base.symbol(H, ell), base.symbol(W, ell), -base.symbol(H, ell))
-                    recompute("single", -1, jacobi(-4*ell, W), 0, 1)
+                    certify("single", base.symbol(abs(H), ell), base.symbol(abs(W), ell),
+                            -base.symbol(abs(H), ell))
+                    recompute("single", -1, jacobi(-4*ell, abs(W)), 0, 1)
         require("single", accepted > 0)
 
 
 def polynomial_cases():
     expected = {13: (5184, 15625), 37: (5184*77**4, 85**6),
-                61: (2**18*3**12*19**4, 786711750553350144, 94525046763039936, 493**6)}
-    check_polys(base.POLYS)
-    for ell, f in base.POLYS.items():
+                61: (2**18*3**12*19**4, 786711750553350144, 94525046763039936, 493**6),
+                109: (1780812658545341781235728384, 18314519349761523526089682944,
+                      10968775518096466071945031872, 2541276299726036597121155641)}
+    check_polys(POLYS)
+    for ell, f in POLYS.items():
         certify("polynomial", f, expected[ell],
                 *(f[:i]+(-v,)+f[i+1:] for i, v in enumerate(f)))
         require("polynomial", gcd(*f) == 1 and isqrt(f[-1])**2 == f[-1])
         require("polynomial", gcd(6*ell, f[-1]) == 1 and f[-1] % 12 == 1)
         require("polynomial", all(v % 12 == 0 for v in f[:-1]))
         for i, v in enumerate(f[:-1]):
-            require("polynomial", min(base.valuation(v, p) for p in (2, 3)) >= 2*(len(f)-1-i))
+            require("polynomial", base.valuation(v, 2) >= 4*(len(f)-1-i)
+                    and base.valuation(v, 3) >= 2*(len(f)-1-i))
         require("polynomial", base.evaluate(f, F(-16, 27)) < 0 < f[0])
         if len(f) == 4:
             d, c, b, a = f
             require("polynomial", 18*a*b*c*d-4*b**3*d+b*b*c*c-4*a*c**3-27*a*a*d*d < 0)
         roots = [x for x in range(ell) if base.evaluate(f, x) % ell == 0]
-        recompute("polynomial", {13: [10], 37: [9], 61: [22, 49]}[ell], roots, [])
+        recompute("polynomial", {13: [10], 37: [9], 61: [22, 49], 109: [48, 64]}[ell], roots, [])
         branch = -16*pow(27, -1, ell) % ell
         require("polynomial", branch in roots and base.symbol(f[-1]*27, ell) == 1)
         for x in range(ell):
@@ -245,8 +255,8 @@ def polynomial_cases():
 
 
 def ramified_rows():
-    check_polys(base.POLYS)
-    for ell, f in base.POLYS.items():
+    check_polys(POLYS)
+    for ell, f in POLYS.items():
         roots = [x for x in range(ell) if base.evaluate(f, x) % ell == 0]
         branch = -16*pow(27, -1, ell) % ell
         for d in range(1, ell):
@@ -293,6 +303,7 @@ def lattices():
             if hp != 6//m:
                 certify("order", hp, gcd(A, B, C), 6//m)
             hits = {}
+            odd_disc = {}
             for c, e in sorted(cosets):
                 for x, y in product(range(-15, 16), repeat=2):
                     w = int((y+e)*step)
@@ -301,6 +312,8 @@ def lattices():
                     require("norm", n >= 0 and n % hp == 0)
                     if gcd(n, 6) == 1:
                         require("norm", m == 6 or (m == 3 and p % 4 == 3))
+                    if n % 72 == 3 and base.prime(n//3):
+                        odd_disc[n//3] = (u, w)
                     if n < 3500 and base.prime(n):
                         hits[n] = (u, w)
             for (n, (x, y)), (t, (u, w)) in combinations(hits.items(), 2):
@@ -312,6 +325,24 @@ def lattices():
                 # [xJ+yK,uJ+wK] = (xw-yu)[J,K] in the quadratic field.
                 comm = 2*b*v[3]/step
                 certify("pair", D, -a*(index*comm)**2, a*(index*comm)**2)
+                if m == 6 and n % 4 == t % 4 == 1:
+                    certify("parity", (0, True), (index % 2, D >= 96*p), (1, True))
+            # Check maximal odd-discriminant embeddings in actual orders.
+            # Membership of (1+u)/2 via Cramer's rule depends only on parity.
+            residues = set()
+            for x, y in product(range(2), repeat=2):
+                vec = base.add(base.scale(j, x), base.scale(k, y))
+                half = base.scale(base.add(base.UNIT[0], vec), F(1, 2))
+                if all(base.det([*basis[:i], half, *basis[i+1:]]) % base.det(basis) == 0
+                       for i in range(4)):
+                    residues.add((x, y))
+            selected = [(n, x, y) for n, (x, y) in odd_disc.items()
+                        if (x % 2, y % 2) in residues]
+            for (n, x, y), (t, u, w) in combinations(selected, 2):
+                idx = abs(x*w-y*u)
+                z = 2*A*x*u+B*(x*w+y*u)+2*C*y*w
+                recompute("odd_plane", 36*n*t-z*z, delta*idx**2, 4*n*t-z*z)
+                require("odd_plane", idx > 0 and idx % 2 == 0)
             original = base.probe(p, m)
             recompute("order", original, (delta, len(hits), comb(len(hits), 2)))
             count += 1
@@ -326,10 +357,65 @@ def lattices():
           f"{count} orders, {pairs} pairs")
 
 
+def family_t_plane():
+    group = "family_t_plane"
+    p, m = 167, 6
+    a, b, basis, v = base.algebra(p, m)
+    j = base.UNIT[2]
+    require(group, base.prime(p) and (a, b) == (-1002, -19))
+    recompute(group, (2, 3, p), tuple(r for r in (2, 3, p, 19) if hilbert(a, b, r) == -1))
+    require(group, base.integral_order(basis, a, b))
+    volume = base.det(basis)
+    recompute(group, 6*p, abs(4*a*b*volume), 12*p)
+    # No extra anti-commuting cosets, so J,V span the full plane.
+    certify(group, base.plane(basis, v), [(0, 0)])
+
+    def pairing(u, w):
+        return -2*base.mul(u, w, a, b)[0]
+
+    def norm(x, y):
+        return 19*x*x+18*x*y+57*y*y
+
+    def half_integral(u):
+        generator = base.scale(base.add(base.UNIT[0], u), F(1, 2))
+        return all(base.det([*basis[:i], generator, *basis[i+1:]]) % volume == 0
+                   for i in range(4))
+
+    gram = [[pairing(u, w) for w in (j, v)] for u in (j, v)]
+    recompute(group, gram, [[38, 18], [18, 114]], [[38, -18], [-18, 114]])
+    delta = base.det(gram)
+    recompute(group, delta, 4008, 4*19*57+18**2)
+    certify(group, delta, 24*p, 12*p)
+    factors = (17, 41, 97)
+    require(group, all(map(base.prime, factors)) and 97 % 24 == 1)
+    require(group, all(r % 24 == 17 and base.symbol(97, r) == -1 for r in factors[:2]))
+    fixed = prod(factors)
+    recompute(group, fixed, 67609, 17*41)
+    rows = [(337, (-1947, 134), 68352699), (409, (1899, 286), 82956243)]
+    vectors = []
+    for q, (x, y), n in rows:
+        require(group, base.prime(q) and q % 24 == 1 and q not in factors)
+        recompute(group, norm(x, y), n, norm(x+1, y), norm(x, y-1))
+        certify(group, n, 3*fixed*q, fixed*q)
+        recompute(group, base.symbol(-n, p), -1, base.symbol(n, p))
+        u = base.add(base.scale(j, x), base.scale(v, y))
+        recompute(group, base.mul(u, u, a, b), (-n, 0, 0, 0))
+        certify(group, half_integral(u), True, half_integral(base.add(u, j)))
+        vectors.append(u)
+    z = abs(pairing(*vectors))
+    k = abs(base.det([row[1] for row in rows]))
+    recompute(group, z, 141573246, z+1)
+    recompute(group, k, 811308, k-1)
+    certify(group, k, 12*fixed, 6*fixed)
+    require(group, k % 2 == 0)
+    product4 = 4*prod(norm(*xy) for _, xy, _ in rows)
+    recompute(group, product4-z*z, delta*k*k, product4-(z+1)**2, delta*(k+1)**2)
+
+
 def fields():
-    for j, active in [(F(-1, 2), 3), (F(-5, 11), 3), (F(-1), 0),
+    for j, active in [(F(-1, 2), 3), (F(-5, 11), 3), (F(-1), 2),
                       (F(331), 6), (F(49), 6), (F(-16, 27), 0), (F(0), 0)]:
-        edge = 6 if j > 0 else 3 if -16 < 27*j < 0 else 0
+        edge = 6 if j > 0 else 3 if -16 < 27*j < 0 else 2 if 27*j < -16 else 0
         certify("fields", active, edge, 6 if active != 6 else 3)
         if active:
             require("fields", gcd(j.numerator, 6) == 1 and j.denominator % 3 != 0)
@@ -338,8 +424,8 @@ def fields():
     require("fields", 1**3 < 5 < 2**3 and base.prime(5) and F(2, 4) < F(16, 27))
     for scale in (F(1), F(-1, 4)):
         den = scale.denominator**3
-        check_polys(base.POLYS)
-        for ell, f in base.POLYS.items():
+        check_polys(POLYS)
+        for ell, f in POLYS.items():
             a, b, c = f[0], f[1]*scale, 0
             if len(f) == 4:
                 a += 5*f[3]*scale**3
@@ -393,8 +479,8 @@ def fields():
                 actual = sum(v for k, v in counts.items() if base.symbol(k, p) == sign)
                 recompute("sieve", F(actual, p*p), (1-g)/2, 1-g)
     # Explicit product formula and inert parity for negative rational integers.
-    for n in (73, 73*97):
-        primes = [p for p in (2, 3, 73, 97) if n % p == 0 or p < 5]
+    for n in (73, 73*97, 13*37, 13*37*73, 3*17*41*97):
+        primes = [p for p in (2, 3, 13, 17, 37, 41, 73, 97) if n % p == 0 or p < 5]
         for w in range(-499, 500):
             if not w or w % 4 != 1 or w % 3 == 0:
                 continue
@@ -469,7 +555,7 @@ def jumps():
         points = [(sign*t-z) % 1 for t in thresholds for sign in (-1, 1) for z in Z]
         require("angles", min(dist(a-b) for a, b in combinations(points, 2)) >= xi/4)
         for p in points:
-            for side in (3, 6):
+            for side in (2, 3, 6):
                 def parity(x):
                     return sum((dist(x+z) < t if side == 3 else dist(x+z) > t)
                                for z in Z for t in thresholds) % 2
@@ -478,24 +564,207 @@ def jumps():
                 certify("angles", right, parity(-p-xi/8))
 
 
+    # A prescribed fixed pair may collide with a threshold difference.
+    # In a disjoint second block the offending difference must disappear.
+    blocks = ((F(1, 17), F(1, 101)), (F(1, 19), F(1, 103)))
+    def shifts(block):
+        return {sum(c*a for c, a in zip(v, block))
+                for v in product((-2, 0, 2), repeat=len(block)) if any(v)}
+    first, second = map(shifts, blocks)
+    certify("angles", set(), first & second, first & first)
+    target = 2*blocks[0][0]
+    certify("angles", (True, False), (target in first, target in second), (False, False))
+
+
+def new_contacts():
+    for j, p, m, ns, quotients in [
+        (101, 127, 3, (13, 37), (1583309//127, 38274334442669//127)),
+        (11, 89, 6, (37, 61), (4330878036419//89, 39219466360304004443//89)),
+        (19, 83, 3, (37, 61, 109), (67, 44, 68)),
+    ]:
+        require("contact", base.prime(p) and j % 3 != 0)
+        recompute("contact", {3: (-1, -1), 6: (1, -1)}[m], sign_pair(j, 1, p), (1, 1))
+        for n, u in zip(ns, quotients, strict=True):
+            w = base.evaluate(POLYS[n], j)
+            recompute("contact", (1, u % p, -1), (base.valuation(w, p), w//p % p,
+                      base.symbol(-n, p)), (2, 0, -1), (1, u % p, 1))
+        if len(ns) == 2:
+            v = 4*prod(ns)
+            delta = 4*m*p
+            hits = [(k, isqrt(v-delta*k*k)) for k in range(1, isqrt(v//delta)+1)
+                    if isqrt(v-delta*k*k)**2 == v-delta*k*k]
+            recompute("contact", {3: [(1, 20)], 6: [(2, 22)]}[m], hits, [], [(1, 22)])
+            certify("contact", {3: 1524, 6: 8544}[m], v-hits[0][1]**2, 6*p)
+    for p in (1, 3):
+        for t in range(4):
+            require("parity", (1-t*t-6*p) % 4 != 0)
+    # Dropping the common residue condition permits odd index.
+    certify("parity", 0, (1*3-1-6*3) % 4, (1-1-6*3) % 4)
+    recompute("single", -53*197, base.evaluate(POLYS[13], -1), 53*197)
+
+
+def new_orbits():
+    # Enumerate reduced forms independently of the real-ray search.
+    for m, factors, h, counts in [
+        (4, (13, 37), 16, (2, 0)), (4, (13, 37, 73), 64, (4, 0)),
+        (4, (13, 37, 73, 97), 1088, (8, 0)),
+        (3, (73,), 4, (1, 1)), (3, (97,), 4, (1, 1)), (3, (193,), 8, (1, 1)),
+        (3, (73, 97), 32, (2, 2)), (3, (73, 97, 193), 576, (4, 4)),
+        (3, (17, 41), 12, (2, 0)), (3, (17, 41, 97), 80, (4, 0)),
+        (3, (17, 41, 97, 73), 1120, (8, 0)),
+    ]:
+        n, t = prod(factors), len(factors)
+        require("orbits", n % 24 == 1 and len(set(factors)) == t and all(map(base.prime, factors)))
+        D = -m*n
+        forms = ambiguous = 0
+        for a in range(1, isqrt(-D//3)+1):
+            for b in range(1-a+(D-1+a)%2, a+1, 2):
+                c, rem = divmod(b*b-D, 4*a)
+                if rem or c < a or (a == c and b < 0):
+                    continue
+                require("orbits", gcd(a, b, c) == 1)
+                forms += 1
+                ambiguous += b in (0, a) or a == c
+        recompute("orbits", (h, 2**t), (forms, ambiguous), (h//2, 2**t))
+        ram = 2 if m == 4 else 3
+        chars = [base.symbol(ram, r) for r in factors]
+        certify("orbits", 1, prod(chars), -1)
+        recompute("orbits", sum(counts), ambiguous//(2 if -1 in chars else 1), sum(counts)*2)
+        actual = []
+        for field, bound, norm in [(m-1, m-1, n), (6, 3, n if m == 4 else 3*n)]:
+            rays = 0
+            for y in range(1, isqrt((norm-1)//(bound**2-field))+1):
+                x = isqrt(norm+field*y*y)
+                if x*x-field*y*y != norm:
+                    continue
+                require("orbits", x > bound*y and gcd(x, y) == 1)
+                rays += 1
+                if m == 3:
+                    u = (0, 2*y-x, 3*(x-y), y-x) if field == 2 else (0, -y, x, -y)
+                    require("orbits", all(i % 2 for i in u[1:]))
+                    w = base.scale(base.add(base.UNIT[0], u), F(1, 2))
+                    recompute("orbits", (D, 0, 0, 0), base.mul(u, u, 3, -1), (-n, 0, 0, 0))
+                    certify("orbits", ((D-1)//4, 0, 0, 0),
+                            base.add(base.mul(w, w, 3, -1), base.scale(w, -1)), (D, 0, 0, 0))
+            actual.append(rays)
+        recompute("orbits", counts, tuple(actual), counts[::-1] if not counts[1] else (0, 0))
+        if m == 4 or 97 in factors and 17 in factors:
+            for r in factors:
+                # At fixed 17-mod-24 primes the unramified extension is necessary here.
+                if r % 24 == 17:
+                    recompute("transfer", (-1, -1, 1), (base.symbol(-3, r), base.symbol(97, r),
+                              pow(-3, (r*r-1)//2, r)), (-1, 1, 1))
+                else:
+                    recompute("transfer", 1, base.symbol(-1 if m == 4 else -3, r), -1)
+            for p in range(5, 400):
+                if base.prime(p) and base.symbol(n, p) == 1 and base.symbol(D, p) == -1:
+                    certify("transfer", m-1, p % m, 1)
+    certify("orbits", (1, F(1, 2)), (3**2-2*2**2, F(2, 3+1)), (-1, F(1, 3)))
+
+
+def local_bounds():
+    # Units a+b*sqrt(-N) modulo 8; valuation of T^2+1 via the local norm.
+    for n in (13, 37, 73, 481):
+        smallest = 10
+        for a, b in product(range(8), repeat=2):
+            if (a*a+n*b*b) % 2 == 0:
+                continue
+            norm = (a*a-n*b*b+1)**2+n*(2*a*b)**2
+            smallest = min(smallest, base.valuation(norm, 2))
+        recompute("local", 4, 2+smallest, 2, 3)
+    # U = a+b*pi, pi^2 = -3. The norm of U is a unit, so the
+    # valuation of Norm(U^2-1) equals twice that of U-U^{-1}.
+    depths = []
+    for a, b in product(range(9), repeat=2):
+        if a % 3 == 0:
+            continue
+        n = (a*a-3*b*b-1)**2+3*(2*a*b)**2
+        if n:  # U = +/-1 gives the pole of j.
+            depths.append(base.valuation(n, 3))
+    recompute("local", -2-(1+min(depths)), -4, -3, -5)
+    # Test the trace/determinant step with totally ramified uniformizer pi^e=2,
+    # coefficient field Q_2(sqrt(-3)), and a unit of nontrivial residue.
+    for e in range(1, 9):
+        for k in range(0, 3*e):
+            # Relative norm of 1 + zeta_3*pi^(4e-k), reduced by gcd.
+            g = gcd(e, 4*e-k)
+            a = (-1)**(e//g)*2**((4*e-k)//g)
+            norm = ((1-a)**2 if e//g % 3 == 0 else 1+a+a*a)**g
+            certify("local", 1, norm % 4, 3)
+        for f in range(1, 7):
+            for v in range(-5*e, 2*e):
+                require("local", 4*e-v > e and 2*e-v > 0)
+                certify("local", 0, (2*f*(v+max(0, -v))) % 2, 1)
+        for prime, pole in [(2, 2), (3, 4)]:
+            for v in range(1-pole*e, e):
+                diff = v+pole*e
+                g = gcd(diff, e)
+                norm = (1-prime**(diff//g))**g
+                certify("local", 1, norm % prime, 0)
+    # At equality the residue modulo four can change.
+    certify("local", 3, (1+16//8) % 4, 1)
+    for r in (2, 3, 5, 7, 13, 89, 127, 5077):
+        require("effective", 4*r < (r+1)**2 and 4*r*400 < 19**2*(r+1)**2)
+    for p in range(5, 500):
+        if base.prime(p):
+            for m in (1, 2, 3, 6):
+                d = -m*p if -m*p % 4 == 1 else -4*m*p
+                require("effective", gcd(d, 5077) == 1 and abs(d) <= 24*p)
+    certify("effective", 1, gcd(5077, 6), gcd(5077, 5077))
+    # The two products of Vandermondes recover a squared cross ratio.
+    vdm = lambda s: prod(y-x for x, y in combinations(s, 2))
+    for a, b, c, d, e in [(0, 1, 2, 3, 5), (-5, 7, 0, 2, 9)]:
+        h = lambda i, j, k, l: (j-i)*vdm([k, l, e])
+        recompute("effective", F(((b-a)*(d-c))**2, ((c-a)*(d-b))**2),
+                  F(h(a,b,c,d)*h(c,d,a,b), h(a,c,b,d)*h(b,d,a,c)), 0)
+    # Polynomial pool: X=s^A, GRH error O(sqrt(X)*s^2), draw collision O(s^3/X).
+    for A in (5, 10, 1000):
+        certify("grh", True, min(A-4, A-3) > 0, min(4-4, 4-3) > 0)
+    # At least one hit except with probability <= (4/5)^(10*b)
+    # per target; use exp(2) < 8 to test the union-bound margin.
+    for s in (10, 20, 30):
+        require("grh", 8**s*4**(10*s) < 5**(10*s))
+
+
 def manuscript():
     # Bind delicate statements to the text. Test damaged versions in memory only.
     tex = (Path(__file__).resolve().parents[1]/"paper"/"main.tex").read_text("ascii")
+    def uncomment(source):
+        # Consume escaped characters in pairs before matching a comment.
+        return re.sub(r"\\.|%[^\n]*", lambda m: "" if m[0][0] == "%" else m[0], source)
+
+    assert uncomment("a\\%b%hidden\nc\\\\%hidden") == "a\\%b\nc\\\\"
+    tex = uncomment(tex)
+
+    def row(line, *edits):
+        return ("\n " + line + "\n", *edits)
+
     # One exact context per site, with one independent edit per target.
+    def site(original, damaged):
+        return original, (original, damaged)
+
     claims = [
         (r"I_3=(-16/27,0),\qquad I_6=(0,\infty).",
          (r"I_3=(-16/27,0)", r"I_3=(-16/27,1)")),
-        (r"Assume $v(j_0)\le0$ above $2$ and $v(j_0)<2$ above $3$.",
-         (r"v(j_0)<2", r"v(j_0)\le2")),
+        row(r"I_3\cup I_6 & <3 & <2 & p\equiv3\bmod4\\",
+            (r"<3 & <2", r"\le3 & <2"), (r"& p\equiv3\bmod4", r"& p\equiv1\bmod4"),
+            (r"p\equiv3\bmod4\\", r"p\equiv3\bmod41\\")),
+        row(r"I_2 & >-2 & >-4 & p\equiv2\bmod3",
+            (r">-2 & >-4", r">-2 & \ge-4"), (r"& p\equiv2\bmod3", r"& p\equiv1\bmod3"),
+            (r"I_2 & >-2", r"%I_2 & >-2")),
+        row(r"{\rm T}& r_1r_2 n_1,\quad r_i\equiv17\bmod24\text{ prime}&-3N",
+            (r"r_i\equiv17\bmod24", r"r_i\equiv13\bmod24")),
+        site(r"\left(1-\frac{2\sqrt r}{r+1}\right).", r"\left(1-\frac{3\sqrt r}{r+1}\right)."),
+        site(r"$O(s^{A/2}\log^2(24ps^A))$", r"$O(s^{A/3}\log^2(24ps^A))$"),
         (r"\exp\left(c_0\frac{\log_2 x}{(\log_3 x)^2}\right).",
          (r"(\log_3 x)^2", r"\log_3 x")),
         (r"$v_3(H)$ even, where $H=27n+16d$",
          (r"27n+16d", r"27n-16d")),
         (r"degree $h'=h(K)/2$",
          (r"h(K)/2", r"h(K)/3")),
-        (r"v_2(\alpha)\ge2,\qquad v_3(\alpha)\ge2",
-         (r"v_3(\alpha)\ge2", r"v_3(\alpha)\ge3"),
-         (r"v_2(\alpha)\ge2", r"v_2(\alpha)\ge3")),
+        row(r"D=-4N:& v_2(\alpha)\ge4,\qquad v_3(\alpha)\ge2,\\",
+            (r"v_3(\alpha)\ge2", r"v_3(\alpha)\ge3"),
+            (r"v_2(\alpha)\ge4", r"v_2(\alpha)\ge3")),
         (r"P_D(X)\equiv(27X+16)S(X)^2\pmod\ell.",
          (r"27X+16", r"27X-16"),
          (r"S(X)^2", r"S(X)^3")),
@@ -529,7 +798,7 @@ def manuscript():
          (r"P_{-244}(331)=531290205295143540127003", r"P_{-244}(331)=0")),
         (r"At $j_0=49$, $P_{-244}(49)=1954677651388069682377$ has valuation",
          (r"P_{-244}(49)=1954677651388069682377", r"P_{-244}(49)=0")),
-        (r"$p\nmid6N$. Such a prime satisfies $(r/p)=1$ for every $r\mid N$.",
+        (r"$p\nmid6N$ inert in $K$. Such a prime satisfies $(N/p)=1$ and",
          (r"\nmid6N", r"\mid6N")),
         (r"\operatorname{sgn}W_N=\prod_{p\nmid6N,\ p\ {\rm inert}}(-1)^{v_p(W_N)} .",
          (r"\nmid6N", r"\mid6N"),
@@ -552,9 +821,9 @@ def manuscript():
          (r"\xi=e^{-s/16}", r"\xi=e^{-s/2}")),
         (r"four. If each group has prime product below $D_*=e^{s/1024}$,",
          (r"D_*=e^{s/1024}", r"D_*=e^{s/32}")),
-        (r"open arc of length $\xi/8$ such that $W_{aq}<0$",
+        (r"open arc of length $\xi/8$ such that $W_{B_*aq}<0$",
          (r"\xi/8", r"\xi/2")),
-        (r"open subarc of length $\xi/8$ has odd parity",
+        (r"$\xi/8$ has odd parity",
          (r"\xi/8", r"\xi/2")),
         (r"D(\sigma,T)\ll T^{48(1-\sigma)}(\log T)^{9}",
          (r"T^{48(1-\sigma)}", r"T^{47(1-\sigma)}"),
@@ -576,16 +845,84 @@ def manuscript():
         (r"P_{-148}&:\ (2^6 3^4 7^4 11^4,85^6),\\",
          ("2^6 3^4 7^4 11^4", "2^6 3^4 7^4 11^3"), ("85^6", "85^5")),
         (r"P_{-244}&:\ (2^{18}3^{12}19^4,786711750553350144,\\" "\n"
-         r" &\hspace{41mm}94525046763039936,493^6).",
+         r" &\hspace{41mm}94525046763039936,493^6),\\",
          ("19^4", "19^3"), ("786711750553350144", "786711750553350145"),
          ("94525046763039936", "94525046763039937"), ("493^6", "493^5")),
+        (r"P_{-436}&:\ (2^{18}3^{12}7^{12}31^4,18314519349761523526089682944,\\" "\n"
+         r" &\quad10968775518096466071945031872,(17\cdot41\cdot53)^6).",
+         ("7^{12}31^4", "7^{11}31^4"), ("18314519349761523526089682944", "0"),
+         ("10968775518096466071945031872", "1"), (r"(17\cdot41\cdot53)^6", "17^6")),
+        site(r"I_2=(-\infty,-16/27)", r"I_2=[-\infty,-16/27)"),
+        site(r"a degree-one place of $L$ giving", r"a degree-two place of $L$ giving"),
+        site(r"j_0=n/d\in I_2\cup I_6", r"j_0=n/d\in I_3"),
+        site(r"effective given the data and a finite set", r"unknown for those data"),
+        site(r"$P_D(0)$ is a positive square prime to $6N$", r"$P_D(0)$ is a negative square"),
+        site(r"$(r_1,r_2,r_0)=(17,41,97)$", r"$(r_1,r_2,r_0)=(17,41,73)$"),
+        site(r"$(0,t,0)$ in (R)", r"$(0,t,t)$ in (R)"),
+        site(r"$(t,0,0)$ in (T)", r"$(t,0,t)$ in (T)"),
+        site(r"u=(x-2y)V'+yW',\qquad \N u=3(x^2-2y^2)=3N", r"u=xV'+yW'"),
+        site(r"$(1+u)/2\in\Lambda$", r"$(1+u)/3\in\Lambda$"),
+        site(r"$\epsilon_2=3+2\sqrt2$", r"$\epsilon_2=1+\sqrt2$"),
+        row(r"D=-3N:& v_2(\alpha)\le-2,\qquad v_3(\alpha)\le-4 .",
+            (r"v_2(\alpha)\le-2", r"v_2(\alpha)\le-1"),
+            (r"v_3(\alpha)\le-4", r"v_3(\alpha)\le-3")),
+        site(r"$v_3(U-U^{-1})\ge1/2$", r"$v_3(U-U^{-1})\ge1/3$"),
+        site(r"$v_2(j_0)>-2$ and $v_3(j_0)>-4$", r"$v_2(j_0)>-2$ and $v_3(j_0)>-3$"),
+        site(r"$r_0\mid n_1$ with $(r_0/r_1)=(r_0/r_2)=-1$", r"$r_0\mid n_1$"),
+        site(r"$1+3\Z_3$", r"$1+9\Z_3$"),
+        site(r"$T+T^{-1}=2+(T-1)^2/T$", r"$T+T^{-1}=2-(T-1)^2/T$"),
+        site(r"Thus $T\in K_2$", r"Thus $T\in\Q_2$"),
+        site(r"unit times $u^e$ by normality", r"unit times $u$ by normality"),
+        site(r"$\alpha/(-3r_1)$ is a square", r"$\alpha/3$ is a square"),
+        site(r"$36N^{(1)}N^{(2)}-(z')^2$", r"$4N^{(1)}N^{(2)}-(z')^2$"),
+        site(r"$u\equiv1\bmod2R_p$", r"$u\equiv0\bmod2R_p$"),
+        site(r"$N_1N_2-(t')^2=6pk^2$", r"$N_1N_2-(t')^2=3pk^2$"),
+        site(r"the sharp lower bound is $96p$", r"the sharp lower bound is $24p$"),
+        row(r"101&127&13,37&3&21,60\\", (r"101&127&13,37&3&21,60", r"101&127&13,37&6&21,60")),
+        row(r"11&89&37,61&6&60,7\\", (r"11&89&37,61&6&60,7", r"11&89&37,61&3&60,7")),
+        row(r"19&83&37,61,109&3&67,44,68", (r"19&83&37,61,109&3&67,44,68", r"19&83&37,61,109&3&67,44,0")),
+        site(r"4\cdot13\cdot37-20^2=1524=12\cdot127", r"4\cdot13\cdot37-20^2=1525"),
+        site(r"4\cdot37\cdot61-22^2=8544=96\cdot89", r"4\cdot37\cdot61-22^2=24\cdot89"),
+        site(r"also $\sqrt{r_1r_2}$ by the two", r"also $\sqrt{r_1}$ by the two"),
+        site(r"the subfield generated by $\sqrt{r_0}$ is unramified", r"the subfield generated by $\sqrt{r_1}$ is unramified"),
+        site(r"therefore belongs to $1+4\Z_2$", r"therefore belongs to $1+2\Z_2$"),
+        site(r"$d_L^{h'}P_D(0)^{[L:\Q]}$", r"$d_L^{h'}P_D(0)$"),
+        site(r"$(-M/p)=-1$ gives the asserted", r"$(-M/p)=1$ gives the asserted"),
+        site(r"$|W_\ell|\equiv|n|\bmod4$", r"$W_\ell\equiv-n\bmod4$"),
+        site(r"the following bounds by $2\sqrt{\Delta_p}$", r"the following bounds by $\sqrt{\Delta_p}$"),
+        site(r"$2^{\omega(a)}(1+12\pi Y/\sqrt{\Delta_p})$", r"$2^{\omega(a)}(1+4\pi Y/\sqrt{\Delta_p})$"),
+        site(r"$(d_p,5077)=1$", r"$(d_p,5077)=5077$"),
+        site(r"$L(1,\chi)\gg(\log p)/\sqrt p$", r"$L(1,\chi)\gg\log p$"),
+        site(r"$O(1/\log p_0)+o(1)$", r"$O(1)+o(1)$"),
+        site(r"more than $|E_*|$ disjoint", r"zero disjoint"),
+        site(r"In $F_2$ always take a totally positive generator", r"In $F_2$ use any generator"),
+        (r"$(\log_3 x)^2$ by $\log_3 x$ under Dirichlet GRH.",
+         (r"(\log_3 x)^2", r"(\log_3 x)^3")),
+        (r"Then $e^{-s/16}/8$ still exceeds the minimum arc width.",
+         (r"e^{-s/16}/8", r"e^{-s}/8")),
+        site(r"Conditional on Dirichlet GRH", r"Unconditional"),
+        site(r"\exp\left(c\frac{\log_2 x}{\log_3 x}\right)", r"\exp(c\log_2 x)"),
+        site(r"single pool $[s^A,2s^A]$", r"single pool $[s,2s]$"),
+        site(r"$\kappa/16<c_8$", r"$\kappa/16>c_8$"),
     ]
     counts = {context: 1 for context, *_ in claims}
+    assert len(counts) == len(claims), "Duplicate manuscript binding"
     # Shared targets occur once in each listed context.
     counts.update(Counter(target for _, *edits in claims for target, _ in edits))
 
+    def binding(key):
+        left = r"(?<!\d)" if key[0].isdigit() else ""
+        right = r"(?!\d)" if key[-1].isdigit() else ""
+        if re.search(r"\\[A-Za-z]+$", key):
+            right = r"(?![A-Za-z])"
+        return re.compile(left + re.escape(key) + right)
+
+    patterns = {key: binding(key) for key in counts}
+
     def mismatch(source):
-        return next((key for key, n in counts.items() if source.count(key) != n), None)
+        active = uncomment(source)
+        return next((key for key, pattern in patterns.items()
+                     if len(pattern.findall(active)) != counts[key]), None)
 
     failed = mismatch(tex)
     if failed:
@@ -605,8 +942,8 @@ def main():
     for bucket in buckets:
         bucket.clear()
     required = ("geometry forms polynomial example ramified single fields coordinates sieve reciprocity "
-                "parameters angles source order norm pair witness").split()
-    check_polys(base.POLYS)
+                "parameters angles source order norm pair witness contact parity odd_plane family_t_plane orbits transfer local effective grh").split()
+    check_polys(POLYS)
     polynomial_mutations()
     geometry()
     edges()
@@ -616,12 +953,16 @@ def main():
     fields()
     parameters()
     jumps()
+    new_contacts()
+    new_orbits()
+    local_bounds()
     manuscript()
     lattices()
+    family_t_plane()
     executed = independent_recomputations + algebraic_identities + source_bindings
     missing = [group for group in required if executed[group] <= 0]
     assert not missing, f"Missing or empty check groups: {missing}"
-    assert input_mutations["coverage"] == 2, "Missing POLYS mutations"
+    assert input_mutations["coverage"] == 4, "Missing POLYS mutations"
     print(f"independent_recomputations={independent_recomputations.total()}")
     print(f"algebraic_identities={algebraic_identities.total()}")
     print(f"input_mutations={input_mutations.total()}")

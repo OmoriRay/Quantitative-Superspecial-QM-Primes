@@ -9,7 +9,7 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Quantitative Superspecial Primes for QM Surfaces of Discriminant Six';
 const url = 'https://github.com/OmoriRay/Quantitative-Superspecial-QM-Primes';
-const version = '1.0.0';
+const version = '2.0.0';
 const iso = '2026-12-30';
 const date = 'December 30, 2026';
 const author = 'omoriray';
@@ -17,19 +17,22 @@ const release = 'Preprint v' + version + ', ' + date + '.';
 const editions = ['paper/main', 'paper/tlms-submission'];
 const ascii = (data, path) => assert.doesNotMatch(data, /[^\t\n\r\x20-\x7e]/, path + ' has non-ASCII or control bytes');
 
-// Use file descriptors on runners without child-process pipes. The ownership
-// exception applies only to this checkout and only to these read operations.
-function git(...args) {
-  const tmp = 'paper/git-' + process.pid + '.log';
+// Capture output with a file descriptor on runners without child-process pipes.
+function capture(command, args) {
+  const tmp = 'paper/check-' + process.pid + '.log';
   const fd = openSync(tmp, 'wx');
   try {
-    execFileSync('git', ['-c', 'safe.directory=' + process.cwd().replaceAll('\\', '/'), ...args],
-      { stdio: ['ignore', fd, 'inherit'] });
+    execFileSync(command, args, { stdio: ['ignore', fd, 'inherit'] });
     return read(tmp);
   } finally {
     closeSync(fd);
     unlinkSync(tmp);
   }
+}
+
+// The ownership exception applies only to this checkout and these read operations.
+function git(...args) {
+  return capture('git', ['-c', 'safe.directory=' + process.cwd().replaceAll('\\', '/'), ...args]);
 }
 
 function publicFiles() {
@@ -106,6 +109,7 @@ function paper() {
   assert.deepEqual(refs.filter(k => !labels.includes(k)), [], 'Unresolved references');
   assert.deepEqual(new Set(cites), new Set(keys), 'Citation mismatch');
   assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([^}]+)\}/g), ['main', 'single', 'common']);
+  assert(tex.includes(String.raw`\begin{corollary}[Conditional on Dirichlet GRH]\label{grh}`));
   console.log('Metadata and TeX sync PASS, ' + labels.length + ' labels, ' + keys.length + ' references');
 }
 
@@ -163,6 +167,11 @@ const content = editions.map((base, i) => {
   return rebuilt;
 });
 assert.deepEqual(content[0], content[1], 'PDF pages differ');
-execFileSync(process.platform === 'win32' ? 'python' : 'python3',
-  ['-E', '-B', 'scripts/verify_certificates.py'], { stdio: 'inherit' });
+const certificates = capture(process.platform === 'win32' ? 'python' : 'python3',
+  ['-E', '-B', 'scripts/verify_certificates.py']);
+process.stdout.write(certificates);
+const buckets = /^(?:independent_recomputations|algebraic_identities|input_mutations|source_bindings)=\d+$/gm;
+const countsInReadme = read('README.md').match(buckets);
+assert.equal(countsInReadme?.length, 4);
+assert.deepEqual(certificates.match(buckets), countsInReadme, 'Stale README certificate counts');
 console.log('All checks PASS');

@@ -38,83 +38,123 @@
 \DeclareMathOperator{\Cl}{Cl}
 \title[Superspecial primes for QM surfaces]{Quantitative Superspecial Primes for QM Surfaces of Discriminant Six}
 \author{omoriray}
-\date{December 30, 2026 (v1.0.0)}
+\date{December 30, 2026 (v2.0.0)}
 \subjclass[2020]{Primary 11G18, 11G10. Secondary 11G15, 11R52, 11N05}
 \keywords{Superspecial reduction, quaternionic multiplication, CM points,
 Shimura curves, binary quadratic forms, primes in sectors}
 \begin{document}
 \begin{abstract}
-We count rational primes of good superspecial reduction of a non-CM
-quaternionic Jacobian of discriminant six. For rational moduli in either
-of two real intervals, subject to local conditions at two and three,
-the count up to $x$ is at least
-$\exp(c\log\log x/(\log\log\log x)^2)$ for every sufficiently large $x$.
-The result extends to moduli fields with several real places.
-An odd inert valuation selects a Frobenius-fixed CM value and forces
-a representation by a common binary lattice. We compute its determinant
-and exhibit failures for positive even and ramified valuations.
-We vary the fundamental discriminant by a product of split primes,
-exclude small primes by genus characters and control the sign by primes
-in shrinking sectors of real quadratic fields.
+For non-CM abelian surfaces with maximal quaternionic multiplication
+of discriminant six and a real
+moduli embedding we prove, under explicit local conditions at two
+and three, a lower bound
+$\exp(c\log\log x/(\log\log\log x)^2)$ for the number of rational
+primes of good superspecial reduction up to $x$. We obtain a
+degree-one moduli place, allow arbitrary finite exclusions and force
+$p\equiv3\bmod4$ or $p\equiv2\bmod3$ according to the real interval.
+Fixed split factors isolate one edge of the real triangle. Genus
+characters exclude small primes while a moving prime in a shrinking
+arc determines the sign. Odd inert contact gives a common binary
+lattice with an exact collision formula and sharp geometric examples.
+We also give an effective count using only the single-prime
+discriminants of Baba and Granath.
 \end{abstract}
 \maketitle
 \tableofcontents
 
 \section{Results and scope}
 Let $B$ be the indefinite rational quaternion algebra of reduced
-discriminant six, $\Lambda$ a maximal order, and $A$ the principally
-polarized Jacobian of a genus two curve over a number field $E_0$,
-on the Baba--Granath QM locus. We use the geometric marking by
-$\Lambda$ with the compatible principal polarization, and assume
-$\End^0_{\ov{\Q}} A=B$. Maximality then gives the full geometric
-endomorphism ring. Denote by $j_0$ its coordinate in
+discriminant six, $\Lambda$ a maximal order and $A$ an abelian
+surface over a number field $E_0$ with a geometric $\Lambda$-action
+and $\End^0_{\ov{\Q}}A=B$. Maximality gives the full geometric
+endomorphism ring. The compatible principal polarization exists
+geometrically by \cite[Section 1]{Buzzard}, using the involution
+$b\mapsto t^{-1}\bar b t$ with $t^2=-6$ in $\Lambda$. The surface
+is simple since $B$ has no nontrivial idempotent. Thus geometrically
+it is a genus two Jacobian on the Baba--Granath locus \cite{BG,BGP}.
+
+Denote by $j_0$ its coordinate in
 \eqref{coordinate}, by $L=\Q(j_0)$ its moduli field in this coordinate
 and by $\Sigma(A)$ the rational primes having at least one good place
 of $E_0$ above them with geometric fiber isomorphic to a product of
 supersingular elliptic curves. Put $\pi_A^{\spc}(x)=\#(\Sigma(A)\cap[2,x])$.
+In particular $L\subset E_0$. Indeed two geometric markings
+differ by an automorphism of $\Lambda$, hence by conjugation by
+a normalizer by Skolem--Noether. Modulo scalars and units the
+normalizer is represented by the four Atkin--Lehner elements.
+Locally at split primes a normalizer is a scalar times a unit by
+homothety of lattices with the same endomorphism ring. At the two
+division primes remove the norm parities using the representatives
+in Section~\ref{geometry}, then clear the remaining scalar valuations
+by a single rational number. Units give isomorphic markings, so
+Galois conjugation over $E_0$ fixes the quotient coordinate.
+We may realize the marking and polarization over a finite extension.
+Outside the primes under bad places, geometric superspeciality at
+an extended place is equivalent to that at its restriction by base
+change of good reduction.
+
 All valuations over $p$ are normalized by $v(p)=1$ unless written
 $\operatorname{ord}$ for the integer valuation. Write $\log_i$ for
 iterated natural logarithms and put
 \[
- I_3=(-16/27,0),\qquad I_6=(0,\infty).
+ I_2=(-\infty,-16/27),\quad I_3=(-16/27,0),\qquad I_6=(0,\infty).
 \]
 
 \begin{theorem}\label{main}
-Assume $v(j_0)\le0$ above $2$ and $v(j_0)<2$ above $3$.
-Suppose some real conjugate of $j_0$ lies in $I_3\cup I_6$
-and all conjugates in this union lie in the same interval.
+Choose any one applicable row. Valuation conditions hold at every
+place above the indicated prime.
+\[
+\begin{array}{c|cc|c}
+ \text{some real conjugate in}&v_2(j_0)&v_3(j_0)&\text{required primes}\\ \hline
+ I_3\cup I_6 & <3 & <2 & p\equiv3\bmod4\\
+ I_2 & >-2 & >-4 & p\equiv2\bmod3
+\end{array}
+\]
 There is an absolute effective $c_0>0$ such that for all sufficiently
 large $x$,
 \begin{equation}\label{lower}
  \pi_A^{\spc}(x)\ge
  \exp\left(c_0\frac{\log_2 x}{(\log_3 x)^2}\right).
 \end{equation}
-The primes counted in this lower bound can be required to lie above
-the right side of \eqref{lower}, outside any fixed finite set, and
+The primes may be required to satisfy the chosen congruence, to lie above
+the right side of \eqref{lower}, to avoid any fixed finite set, and
 to have a degree-one place of $L$ giving the indicated reduction.
 \end{theorem}
 
-In particular the theorem applies to positive rationals and to negative
-rationals in $I_3$ with the stated local conditions, and to fields
-having just one real embedding with value in either interval. The
-bound dominates $(\log_2 x)^b$ for every fixed $b>0$. No numerical
+There is no restriction on other real conjugates. In particular,
+a real embedding suffices if $-2<v_2(j_0)<3$ and $-4<v_3(j_0)<2$.
+The finite endpoints are CM. If both rows apply they give separate
+counts. The bound dominates $(\log_2 x)^b$ for every fixed $b>0$. No numerical
 onset is asserted. Section~\ref{merge} discusses effectivity.
 
 \begin{theorem}\label{single}
-Let $j_0=n/d>0$ in lowest terms, $d>0$, $(n,6)=1$, and
+Let $j_0=n/d\in I_2\cup I_6$ in lowest terms, $d>0$, $(n,6)=1$, and
 $v_3(H)$ even, where $H=27n+16d$. Put $Y=\log x$, $V_0=\log Y$.
 Already the discriminants $-4\ell$ with $\ell$ prime in $[Y,2Y]$,
 $\ell\equiv13\bmod24$, give $\gg_A V_0/\log V_0$ distinct
 $p\in\Sigma(A)$ up to $x$, through positive odd inert valuations of
 $d^{h'}P_{-4\ell}(j_0)$, with $h'=\deg P_{-4\ell}$. Any fixed
-finite exclusion is allowed, with the onset depending on it.
+finite exclusion is allowed. The implied constant and onset are
+effective given the data and a finite set covering the bad primes.
 \end{theorem}
 
-The second theorem specifies a thinner set of witnesses.
-Its proof uses Siegel's theorem and is ineffective. For example,
-$v_3(d)=2$ gives $v_3(H)=2$, whereas $v_3(d)=3$ requires a
-cancellation test. Theorem~\ref{main} uses no parity assumption on $H$.
-We prove both statements unconditionally.
+This keeps the original Baba--Granath single-prime witness family.
+It applies in particular to their example $j_0=-1$ \cite{BGP}.
+For example $v_3(d)=2$ gives $v_3(H)=2$, whereas $v_3(d)=3$ requires
+a cancellation test. Theorem~\ref{main} uses no parity assumption on $H$.
+
+\smallskip\noindent\textbf{Theorem C (summary).}
+At a nonbranch rational residue, odd inert contacts for a common
+marking give trace-zero vectors in one integral binary plane.
+For distinct squarefree norms $N_1,N_2$ their collision determinant
+$4N_1N_2-(z')^2$ equals the plane determinant times the squared
+index. For norms $1\bmod4$ prime to six the sharp lower bounds
+are $12p$ and $96p$ for the corrections $m=3$ and $6$.
+See Section~\ref{plane} for the full statement and
+Section~\ref{ram} for equality and failures of weaker hypotheses.
+
+Theorems A--C are unconditional. Corollary~\ref{grh} replaces
+$(\log_3 x)^2$ by $\log_3 x$ under Dirichlet GRH.
 
 \subsection{Methodology and AI Assistance Disclosure}
 % BEGIN_DISCLOSURE
@@ -128,7 +168,9 @@ tests check examples and identities and do not certify the general proofs.
 Baba and Granath \cite{BG,BGP} supplied the moduli coordinate and
 proved infinitude under a rationality and potential smoothness
 hypothesis, using the CM polynomial strategy of Elkies \cite{Elkies}.
-We retain their normalization and recover the relevant single-prime
+For the elliptic supersingular-prime problem see also
+Fouvry and Murty \cite{FM}. We make no comparison of records across
+these settings. We retain the Baba--Granath normalization and recover the relevant single-prime
 congruences, including the integral scale at bad reduction.
 For orientation, Chen \cite{Chen} considers qualitative criteria with
 a real embedding, including a parity alternative and an interval
@@ -179,45 +221,62 @@ All three branching indices of $V\to E$ are two. The first two
 points give decomposable polarizations. The last belongs to the curve
 locus. Our $j_0$ avoids all three, as well as all CM values.
 
-Use either of the families
+All parameters $N>1$ are squarefree. Use the following families,
+where $n_1$ is any product of primes $1\bmod24$, possibly empty.
 \[
- \text{(S)}\ N=\ell\equiv13\bmod24\text{ prime},\qquad
- \text{(P)}\ N>1\text{ squarefree},\quad r\mid N\Rightarrow r\equiv1\bmod24
+\begin{array}{c|l|c}
+ &N&D\\ \hline
+ {\rm S}&\ell\equiv13\bmod24\text{ prime}&-4N\\
+ {\rm P}& n_1&-4N\\
+ {\rm R}& r_1r_2 n_1,\quad r_i\equiv13\bmod24\text{ prime}&-4N\\
+ {\rm T}& r_1r_2 n_1,\quad r_i\equiv17\bmod24\text{ prime}&-3N
+\end{array}
 \]
-where $r$ denotes a prime. Set $D=-4N$, $K=\Q(\sqrt{-N})$,
-$\OO_K=\Z[\sqrt{-N}]$, $\HH$ its Hilbert class field and
-$C_K=\Cl(K)$. Thus $2$ ramifies and $3$ is inert. Let $P_D$ be
+In (T) for the norm argument we require a prime $r_0\mid n_1$
+with $(r_0/r_i)=-1$ for both $i$, for instance $(r_1,r_2,r_0)=(17,41,97)$.
+Set $K=\Q(\sqrt D)$, $\HH$ its Hilbert class field, $C_K=\Cl(K)$.
+For $D=-4N$, $\OO_K=\Z[\sqrt{-N}]$ and $2$ ramifies while $3$
+is inert. In (T), $D\equiv5\bmod8$ is fundamental,
+$\OO_K=\Z[(1+\sqrt D)/2]$, $3$ ramifies and $2$ is inert.
+Write $l$ for the ramified member of $\{2,3\}$ and $M$ for $N$
+or $3N$ respectively, so that $\sqrt{-M}$ is integral.
+Let $P_D$ be
 the primitive integral polynomial with positive leading coefficient
 $b$ and simple roots the distinct $j$-values of CM by $\OO_K$.
 
 \begin{proposition}\label{orbit}
 The roots lie in $\HH$ and form a torsor under
-$G=C_K/\langle c_2\rangle$, where $c_2$ is the class above $2$.
+$G=C_K/\langle c_l\rangle$, where $c_l$ is the class above $l$.
 Thus $P_D$ is irreducible of degree $h'=h(K)/2$.
 In (S) this degree is odd and there is one real root, in $I_3$.
-In (P) it is even and each $I_i$ contains $2^{\omega(N)-1}$ roots,
-accounting for all real roots. Here $\omega$ counts distinct prime
-divisors.
+Otherwise it is even. With $t=2^{\omega(N)-1}$ the real counts on
+$(I_2,I_3,I_6)$ are $(0,t,t)$ in (P), $(0,t,0)$ in (R) and
+$(t,0,0)$ in (T).
 \end{proposition}
 \begin{proof}
 By Shimura reciprocity and the optimal embedding description
 \cite{Shimura,Voight,BG}, the stabilizer of the finite CM torus in
 the level is $\widehat{\OO}_K^\times$. Locally at split matrix
 places a stable rank two lattice is an invertible quadratic ideal
-and gives one type. At $2$ a quadratic uniformizer represents the
-two-sided ideal, and at $3$ there are two residue embeddings
+and gives one type. At $l$ a quadratic uniformizer represents the
+two-sided ideal, and at $6/l$ there are two residue embeddings
 interchanged by a quaternion uniformizer. Thus each orientation at
-$3$ is a free class group orbit on $V$, $w_3$ exchanges them and
-$w_2$ acts as $c_2$. This gives the quotient asserted, since
-$x^2+Ny^2=2$ has no integral solution and $c_2^2=1$.
+$6/l$ is a free class group orbit on $V$, $w_{6/l}$ exchanges them
+and $w_l$ acts as $c_l$. We have $c_l^2=1$ and $c_l\ne1$.
+Indeed $x^2+Ny^2=2$ is impossible in the first case, and
+$x^2+3Ny^2=12$ is impossible in (T).
 Complex conjugation preserves the set and acts by inversion followed
 by translation, as $\HH/\Q$ is generalized dihedral. This proves
 rationality and transitivity. Once a real root exists their real
 count is $|G[2]|=|G/G^2|$. By genus theory \cite{Cox,Neukirch}
 the $\omega(N)$ independent characters of $C_K/C_K^2$ arise from
-$K(\sqrt r)$ for $r\mid N$ (the prime discriminants are $-4$ and
-these $r$). Their values on $c_2$ are $(r/2)$ in Kronecker notation.
-Thus the count is one in (S) and $2^{\omega(N)}$ in (P).
+$K(\sqrt r)$ for $r\mid N$ (the remaining prime discriminant
+is $-4$ or $-3$). Their values on $c_l$ are $(r/l)$ in Kronecker
+notation. The image is trivial in (P), negative on exactly the
+fixed pair of characters in (R),(T), and nontrivial in (S).
+Thus the real count, once positive, is $2^{\omega(N)}$ in (P)
+and $2^{\omega(N)-1}$ otherwise. The order of $G$ has the same
+parity as its two-torsion.
 
 We locate the roots explicitly. Take $i^2=3$, $k^2=-1$, $ik=-ki$
 and basis $1,i,k,g=(1+i+k+ik)/2$ of $\Lambda$.
@@ -245,27 +304,40 @@ Reflection induces the real structure since both antiholomorphic
 maps fix the same three points of a projective line. The double of
 the triangle has no identifications within its open edges.
 Consequently $UV'$ runs from zero to infinity through $I_6$,
-and $UW'$ from zero to $-16/27$ through $I_3$, strictly monotonically.
+$UW'$ from zero to $-16/27$ through $I_3$, and $V'W'$ from
+$-\infty$ to $-16/27$ through $I_2$, strictly monotonically.
 
-The two respective rays
+For $D=-4N$ the rays on the first two edges are
 \[
  xk-y(i+ik),\qquad xk-yik,\qquad 0<y/x<1/3
 \]
-have norms $x^2-6y^2,x^2-3y^2$. An integral pure element of norm
+with norms $x^2-6y^2,x^2-3y^2$. An integral pure element of norm
 $N$ gives CM at its fixed point. In the uniformization on
 $\Lambda\otimes\R$ its right multiplication commutes with left
 $\Lambda$ and with the right complex structure given by the normalized
 ray, and preserves $\Lambda$. The order is already maximal in $K$.
 
-For $b'=6,3$ write $F_{b'}=\Q(\sqrt{b'})$. The integer rings are
+For $D=-3N$ on $V'W'$ take instead
+\[
+ u=(x-2y)V'+yW',\qquad \N u=3(x^2-2y^2)=3N,\quad 0<y/x<1/2 .
+\]
+Here $x$ is odd and $y$ even modulo two by $N\equiv1\bmod8$.
+The coefficients of $i,k,ik$ are $2y-x,3(x-y),y-x$, all odd,
+so $(1+u)/2\in\Lambda$. This supplies the entire maximal order.
+
+For $b'=6,3,2$ write $F_{b'}=\Q(\sqrt{b'})$. The integer rings are
 $\Z[\sqrt{b'}]$, of class number one by the Minkowski bounds
-$\sqrt{24}/2,\sqrt{12}/2$ and the generator $2+\sqrt6$ above two
-in the first field. The units are $\pm\epsilon_{b'}^\Z$ with
-$\epsilon_6=5+2\sqrt6$, $\epsilon_3=2+\sqrt3$. Reduction modulo
-three excludes negative norm units and these are the least Pell
-solutions greater than one. Primes $1\bmod24$ split in both fields
-and primes $13\bmod24$ split in $F_3$. A generator of a prime above
-such an $r$ has norm $r$, since $-r$ is impossible modulo three.
+$\sqrt{24}/2,\sqrt{12}/2,\sqrt8/2$ and the generator $2+\sqrt6$
+above two in the first field. The totally positive units are
+generated respectively by
+$\epsilon_6=5+2\sqrt6$, $\epsilon_3=2+\sqrt3$, $\epsilon_2=3+2\sqrt2$,
+the least positive Pell solutions greater than one. In the first
+two fields reduction modulo three excludes negative norm units.
+Primes $1\bmod24$ split in all three, primes $13\bmod24$ split in
+$F_3$ and primes $17\bmod24$ split in $F_2$. In the first two fields
+a generator above the indicated split primes has positive norm
+by reduction modulo three. In $F_2$ use the norm minus one unit
+$1+\sqrt2$ to achieve this.
 Choose one prime over each factor and a totally positive generator
 $\alpha$ of their product. With a prime denoting conjugation, put
 \begin{equation}\label{angle}
@@ -275,10 +347,19 @@ $\alpha$ of their product. With a prime denoting conjugation, put
 Up to conjugation and units this angle is uniquely in $(0,1/2)$.
 An endpoint would give a conjugation-invariant ideal, impossible by
 squarefreeness. For $\alpha=x+y\sqrt{b'}$ this range says precisely
-$0<y/x<1/3$, by substituting the two units. Distinct choices modulo
+$0<y/x<1/3$ for $6,3$ and $0<y/x<1/2$ for $2$, by substituting
+the units at the upper endpoint. Distinct choices modulo
 conjugation give distinct rays by fixed norm and unique factorization
 of ideals. This constructs the required number on each available
-edge, exhausting the genus count.
+edge, exhausting the genus count. For comparison, if $D=-3n_1$
+with $n_1>1$, $c_3$ is principal only if $x^2+3n_1 y^2=12$,
+again impossible. Its genus image is now trivial. The other half
+of the $2^{\omega(n_1)}$ roots are on $I_6$ via $x^2-6y^2=3n_1$.
+Indeed multiply each positive generator for $n_1$ in $F_6$ by
+$3+\sqrt6$ of norm three. The unique prime above three is invariant
+under conjugation, so the same angle reduction works. Here $x,y$
+are odd by reduction modulo eight, giving $(1+u)/2$ integral for
+$u=xk-y(i+ik)$. The fixed primes of (T) are inert in $F_6$.
 \end{proof}
 
 \section{Integral models and polynomial arithmetic}
@@ -346,11 +427,13 @@ product is superspecial in the latter case. This also applies to the
 maximal orders of discriminants $-3,-4$.
 
 \begin{proposition}\label{scale}
-Every root $\alpha$ in either family satisfies
+At every prolongation a root $\alpha$ satisfies
 \[
- v_2(\alpha)\ge2,\qquad v_3(\alpha)\ge2
+\begin{array}{ll}
+ D=-4N:& v_2(\alpha)\ge4,\qquad v_3(\alpha)\ge2,\\
+ D=-3N:& v_2(\alpha)\le-2,\qquad v_3(\alpha)\le-4 .
+\end{array}
 \]
-at every prolongation.
 \end{proposition}
 \begin{proof}
 We use the Cerednik--Drinfeld model over the completed maximal
@@ -360,18 +443,18 @@ coarse moduli space and Kurihara's edge thicknesses see
 in \cite[Section 4]{MolEq} and the
 specialization criterion \cite[Theorem 1.1(i)]{Mol}.
 At $p\mid6$ the vertices are two copies of the ideal classes for the
-definite maximal order of finite discriminant $l=6/p$, edges record
+definite maximal order of finite discriminant $l'=6/p$, edges record
 adjacency in the tree, and $w_p$ switches the colors. CM points of
 conductor prime to $p$ specialize to nodes exactly when $p$ ramifies
 in their field. Here the class number formula \cite{Voight} gives
 \[
- (l-1)/12+(1-(-4/l))/4+(1-(-3/l))/3=1
+ (l'-1)/12+(1-(-4/l'))/4+(1-(-3/l'))/3=1
 \]
 with Kronecker symbols. The mass gives vertex stabilizer modulo center
-of order $12/(l-1)$. The connected semistable graph is a tree by genus
+of order $12/(l'-1)$. The connected semistable graph is a tree by genus
 zero, so has one edge. Since there are $p+1$ directions upstairs and
 the quotient preserves colors, the edge stabilizer order, hence
-thickness $e$, is $12/((l-1)(p+1))$, respectively $2,3$.
+thickness $e$, is $12/((l'-1)(p+1))$, respectively $2,3$.
 
 For a rational function $T$ with just a simple zero and pole in
 opposite smooth components, the two vertical orders differ by $e$.
@@ -386,7 +469,7 @@ except for an increase in the zero disc or a decrease in the pole disc.
 At three take $T=(Z+\sqrt{-1}X)/Y$, so $w_3T=-3/T$.
 The zero and pole are the two $-4$ points, smooth by inertness and
 exchanged between components. Endpoint orders sum to one and differ
-by three, hence are $-1,2$. Our points are smooth by inertness, so
+by three, hence are $-1,2$. For $D=-4N$ our points are smooth by inertness, so
 $v_3(T)\le-1$ or $v_3(T)\ge2$. Therefore
 \[
  j=-64/(9(T+3/T)^2),\qquad v_3(j)\ge0 .
@@ -413,29 +496,73 @@ $\HH$ by \eqref{coordinate} and $\HH$ is unramified at three,
 its positive valuation is at least two.
 
 At two use $T=(Z+\sqrt{-3}Y)/X$, $w_2T=-1/T$. The $-3$ points
-are smooth by inertness, so the endpoint orders are $-1,1$.
-Our points are nodal and lie at the midpoint. To verify the latter
-assertion, pass to sufficiently small full level away from two.
-By reciprocity the CM lift is defined over an extension unramified
-over $K$ at two, since local CM units stabilize this level.
-In the uniformization, passing to a torsion-free subgroup refines
-the quotient of the same tree, mapping edges to edges and vertex
-interiors to vertex interiors. Equivalently the inverse image of a
-node under the finite group quotient is the orbit of a fine node.
-The fine equation is $uv=2$. Both valuations are positive half-integers
-in the sense of belonging to $\frac12\Z$, hence equal $1/2$.
-A coarse parameter in $u'v'=2^2$ pulls back to a unit times $u^2$
-or $v^2$, since the two branches map to different components and
-the fine ring is regular. Thus $v_2(T)=0$ and
+are smooth by inertness and exchanged by $w_2$, so the endpoint
+orders are $-1,1$.
+We first justify midpoint specialization at the ramified member
+$l$ for either discriminant. Add full auxiliary level at a prime
+$h\ge5$ away from six, keeping the determinant components. In
+the uniformization a vertex stabilizer modulo scalars is represented
+by units of its definite order (rescale by a power of $l$ to make
+the norm one). A stabilizer acting trivially projectively at
+level $h$ is trivial. Indeed its adjoint action lies in
+$1+hM_4(\Z_h)$, torsion free by the binomial expansion, and a
+trivial adjoint action is central. This also kills edge stabilizers.
+By CM reciprocity local units at $l$ still stabilize the fine
+point since the level there is maximal, so its field is unramified
+over $K_l$ locally.
+
+Forgetting level is the finite quotient on the same tree.
+The inverse image of the coarse node consists of fine nodes by
+the orbit property, and the two colors map to the two distinct
+coarse vertices. In the fine ring $uv=l$ both valuations are positive
+in $\frac12\Z$, hence both are $1/2$. In the normal coarse ring
+$u'v'=l^e$ the divisor of $u'$ is $e$ times the branch where it
+vanishes, as $v'$ is a unit at that generic point. It has no
+horizontal part. Each fine branch has multiplicity one in $(l)$
+and dominates its corresponding coarse branch by finiteness.
+Thus after labeling, the pullback has divisor $e(u=0)$ and is a
+unit times $u^e$ by normality of the regular fine ring. This gives
+index two at two and three at three, including in wild residue
+characteristic. The resulting tube position is the midpoint.
+
+For $D=-4N$ we therefore have $v_2(T)=0$. The completion of
+$\HH/K$ at two is unramified quadratic with Frobenius $c_2$.
+On a marking this acts by $w_2$, negating $Y/X$ and fixing $Z/X$.
+It also negates $\sqrt{-3}$, since the ramified quadratic $K_2$
+has residue field $\F_2$ and adjoining a primitive cube root of
+unity gives the unramified quadratic extension. Thus $T\in K_2$.
+Now $v_2(T-1)\ge1/2$ and
+$T+T^{-1}=2+(T-1)^2/T$ has valuation at least one. Hence
 \[
  j=\frac{16}{9}\left(\frac{T+T^{-1}}{2\sqrt{-3}}\right)^2
+ \quad\Longrightarrow\quad v_2(j)\ge4 .
 \]
-proves the claim. The unramified part of the CM completion need
-not be trivial.
+
+In (T), $N\equiv1\bmod3$ is a local square, so
+$K_3=\Q_3(\sqrt{-3})$ has residue field $\F_3$.
+By Proposition~\ref{orbit} the completion of $\HH/K$ is unramified
+quadratic with Frobenius $c_3$. It acts on the marking by $w_3$,
+negating $X/Y$ and fixing $Z/Y$, and negates $\sqrt{-1}$ since
+$-1$ is nonsquare in $\F_3$. Thus $T=(Z+\sqrt{-1}X)/Y\in K_3$.
+At the midpoint $v_3(T)=1/2$, so $T=\sqrt{-3}U$ for a unit $U$.
+Every nonzero residue is its own inverse, hence
+$v_3(U-U^{-1})\ge1/2$. Thus $T+3/T=\sqrt{-3}(U-U^{-1})$
+has valuation at least one, giving $v_3(j)\le-4$.
+At two the smooth components give $|v_2(T)|\ge1$, hence $v_2(j)\le0$.
+Equality would again imply potentially smooth reduction by
+\cite[Proposition 2]{BGP}, contradicting superspeciality as in
+\cite[Lemma 3]{BGP}. Indeed in characteristic two a separating
+variable $x$ gives a basis $1,x$ over the squares in the function
+field. Cartier kills $(a^2+b^2x)\,dx$ exactly for $b=0$, so the
+ratio of any two nonzero killed differentials is a square. For a
+genus two canonical pencil that ratio for a basis has degree two
+and cannot be a square, since a function of degree one is impossible.
+Finally $\HH$ is unramified at two in (T), so the square $j$ has
+even order there.
 \end{proof}
 
 \begin{proposition}\label{poly}
-The integer $b$ is a square prime to $6N$, and
+For $D=-4N$ the integer $b$ is a square prime to $6N$, and
 \begin{equation}\label{mod}
  P_D(X)\equiv X^{h'}\pmod4,\qquad P_D(X)\equiv X^{h'}\pmod3 .
 \end{equation}
@@ -443,11 +570,13 @@ In (S) there is $S(X)\in\F_\ell[X]$ with
 \begin{equation}\label{pair}
  P_D(X)\equiv(27X+16)S(X)^2\pmod\ell.
 \end{equation}
+In (T), $P_D(0)$ is a positive square prime to $6N$, and $b$ is
+a square, possibly divisible by primes of $6N$.
 \end{proposition}
 \begin{proof}
 By primitivity and the Gauss norm,
 $v_p(b)=\sum_\alpha\max(0,-v_p(\alpha))$.
-Away from $2N$ the valuations are even by the square and
+For $D=-4N$, away from $2N$ the valuations are even by the square and
 unramifiedness argument. At $r\mid N$ a pole would identify the
 superspecial CM fiber with the ordinary $-3$ fiber since
 $r\equiv1\bmod3$. This contradicts Section~\ref{good}.
@@ -467,6 +596,20 @@ the prime so that inertia is $c_2$ times conjugation. Its action on
 that marking is $w_6$, forcing reduction to $-16/27$. Finally $27$
 is a square modulo $\ell$ and $b$ a square unit. This proves
 \eqref{pair} even with coincident pairs.
+
+In (T) the opposite Gauss formula is
+$v_p(P_D(0))=\sum_\alpha\max(0,v_p(\alpha))$.
+There are no zeros at two or three by Proposition~\ref{scale},
+or at $r\mid N$ since $-4$ gives ordinary reduction there.
+Elsewhere the valuations are even as before. All real roots are
+negative, giving the positive sign. For a real root put
+$B_0=\Q(\alpha)$. Its stabilizer in $\Gal(\HH/\Q)$ is generated
+by conjugation and $c_3$, by the orbit degree. On a marking,
+conjugation acts by $w_2$ and $c_3$ by $w_3$, both negating
+$\sqrt\alpha=4Y/(3X)$. Both also negate $\sqrt{-3r_1}$, since
+$c_3$ fixes $\sqrt{-3}=\sqrt D/\sqrt N$ and negates $\sqrt{r_1}$.
+Thus $\alpha/(-3r_1)$ is a square in $B_0$. Its degree $[B_0:\Q]=h'$
+is even, so $P_D(0)/b=\Nm_{B_0/\Q}\alpha$ is a rational square.
 \end{proof}
 
 \section{The common anti-Frobenius lattice}\label{plane}
@@ -483,7 +626,7 @@ quaternion algebra $\mathcal B$ ramified at $2,3,p,\infty$.
 \end{lemma}
 \begin{proof}
 Transport the specialized CM action by Section~\ref{good}. The image
-$u$ of $\sqrt{-N}$ has $u^2=-N$, is primitive by squarefreeness,
+$u$ of $\sqrt{-M}$ has $u^2=-M$, is primitive by squarefreeness,
 and optimality follows from maximality in its field. Superspeciality
 also follows intrinsically. Positive $p$-rank $f\le2$ would give a
 unital map $M_2(K_p)\to M_f(\Q_p)$ on the rational etale module,
@@ -535,6 +678,9 @@ The units are just signs by Section~\ref{good}, and $+mp$ cannot
 be a square of an element of a definite algebra since it is positive
 and rational nonsquare. This proves \eqref{operator} and trace zero,
 without a model of the marked object over $\F_p$.
+For the related description of superspecial Frobenius as $w_p$
+and fixed points of $w_{mp}$ via $\Z[\sqrt{-mp}]$ embeddings see
+Stankewicz \cite[Corollary 2.22 and Lemma 2.23]{Stank}.
 
 \begin{theorem}\label{common}
 Suppose $p\nmid6N$ is inert in $K$, $j_0\in\Z_p$ reduces off the
@@ -553,6 +699,7 @@ Here $\bar y$ is quaternion conjugation. For $Q=\N$ one has
  \covol_Q L_p=\sqrt{\Delta_p}/2 .
 \end{split}
 \end{equation}
+The selected norm is $M$, and in (T) one has $u\equiv1\bmod2R_p$.
 For any two such vectors with distinct squarefree norms $N_1,N_2$
 one has $u_1u_2\in\OO_{k_p}$ and, with $z'=\Tr(u_1u_2)$,
 \begin{equation}\label{collision}
@@ -571,9 +718,14 @@ reduces to $z$. A Frobenius lift $\sigma$ acts on this marking by
 $w_m$ already in characteristic zero, since it fixes the root and
 the four markings remain distinct. The resulting isomorphism
 specializes to $\pm\phi$. It carries $u^\sigma$ to $-u$ because
-the scalar differential $\sqrt{-N}$ changes sign and characteristic
+the scalar differential $\sqrt{-M}$ changes sign and characteristic
 zero differentials are faithful. Naturality of relative Frobenius
 and commutation with $\gamma_m$ give the anticommutation claimed.
+In (T) specialize $(1+\sqrt D)/2$ as well, giving the congruence.
+Thus for two (T) contacts the left side of \eqref{collision} is
+$36N^{(1)}N^{(2)}-(z')^2$ in terms of the parameters, and the
+index is even because the vectors agree modulo $2R_p$ and
+$L_p$ is saturated. The plane itself does not change.
 
 The trace-zero identity $xy+yx=\Tr(xy)$ for pure elements gives
 the plane in \eqref{area} by separating scalar and pure parts.
@@ -614,13 +766,19 @@ For $m=1,2,3,6$ respectively the exact ratios $\Delta_p/p$ are
 $36,72,12,24$. A representation prime to six requires $m=3$ or
 $6$, and in the first case $p\equiv3\bmod4$.
 The lower factor $12$ and index one are attained together for
-integral planes.
+integral planes. For $m=6$ and $N_1\equiv N_2\equiv1\bmod4$ the
+index is even and the sharp lower bound is $96p$.
 \end{corollary}
 \begin{proof}
 Substitute $d_p$ into \eqref{area}. When $3\nmid m$ every norm
 is divisible by three. When $m=3$ and $p\equiv1\bmod4$, two is
 either split (impossible) or unramified, forcing even norm.
-For equality take $p=43$, $I^2=-129$, $J^2=-10$, $IJ=-JI$.
+For $m=6$ write $k$ for the index. Then $z'=2t'$ and
+$N_1N_2-(t')^2=6pk^2$. An odd $k$ gives two modulo four on
+the right and zero or one on the left. Geometric equalities for
+both cases are proved in Section~\ref{ram}.
+
+For algebraic equality take $p=43$, $I^2=-129$, $J^2=-10$, $IJ=-JI$.
 The odd ramified primes are $3,43$ by the symbols of $-10$ there
 and $(-129/5)=1$. Reciprocity supplies two. Put $U=(1+I+J)/2$,
 $V_1=(J+IJ)/10$. The basis $U,I,J,V_1$ gives a maximal order.
@@ -667,24 +825,38 @@ by factorization through multiplication. This contradicts the free
 $W$-orbit. Thus $m=1$ and the embedding is in the commuting direction.
 
 The unique inertia-fixed root reduces to a branch by
-Proposition~\ref{poly}, so contacts come in pairs. Fix a special
-marking and scalar differential $\sqrt{-p}$ upstairs. Each sign of
-the specialized embedding allows at most one lift. Indeed by
-Serre--Tate theory \cite[Theorem 1.2.1]{Katz} and matrix units the deformation
-is determined by that of a one-dimensional height two formal group
-with $\Z_p[\sqrt{-p}]$ action and specified Lie map. It is a formal
-module of relative height one. Drinfeld's deformation theorem
-\cite[Proposition 4.2]{Drinfeld} gives the completed unramified integer ring of $K_p$
-with zero parameters for this framed deformation. One can compare
-over a common extension, and precisely one marking above each root
-reduces to the specified marking. Hence exactly two roots meet.
+Proposition~\ref{poly}, so contacts come in pairs. Fix a geometric
+special marking with its special-fiber identification. Above each
+root exactly one marking reduces to this choice by freeness on
+the nonbranch disc. Choose the embedding upstairs by requiring
+the differential of $\sqrt{-p}$ to be one fixed square root in a
+common coefficient field. On the special fiber the differential
+no longer distinguishes the signs, but the embeddings themselves
+send the generator to one of the two distinct maps $\pm F_p$.
 
-Write them $\alpha,\alpha^\sigma$ for inertia $\sigma$. Their
+For each fixed special embedding there is at most one marked lift
+with the prescribed Lie action. Indeed by Serre--Tate theory
+\cite[Theorem 1.2.1]{Katz} and matrix units the deformation with
+these endomorphisms is determined by a one-dimensional height two
+formal group with $\Z_p[\sqrt{-p}]$ action. With this Lie map it
+is a formal module of relative height one. Drinfeld's deformation
+theorem \cite[Proposition 4.2]{Drinfeld} gives the completed
+unramified integer ring of $K_p$ with zero parameters for this
+framed problem. Forgetting the action gives at most two points,
+so exactly one inertia pair meets. Inertia transports the
+endomorphism with the conjugate Lie action. To restore the chosen
+Lie action on the conjugate lift one must negate that transported
+endomorphism, interchanging the two special embeddings.
+
+Write the roots $\alpha,\alpha^\sigma$ for inertia $\sigma$.
+Their
 distance has valuation at least $1/2$ by the ramification index.
 If larger, the two values agree over the common finite local integer
-ring modulo the ideal $v>1/2$. Their markings agree there by the
-nonbranch disc description, with special identification equal up
-to signs. The endomorphisms $u,u^\sigma$ agree on the special
+ring modulo the ideal $v>1/2$. Indeed $j-j_{\rm ref}$ for any lift of the residue
+is a parameter on the coarse disc and hence on the marked disc
+by Section~\ref{good}. Their markings therefore agree there, with
+special identification equal up to signs. Use the original endomorphism and its inertia transport
+here, before restoring the Lie action. They agree on the special
 fiber by inertia, hence on this Artin ring by rigidity. Their
 differentials differ by $2\sqrt{-p}$, still nonzero, a contradiction.
 The two distances to $j_0\in\Q_p$ have equal order, necessarily
@@ -701,16 +873,39 @@ contrary to $m=1$. Only the first paragraph is needed for this
 exclusion.
 \end{proof}
 
-\subsection{Failures of a positive-valuation criterion}
+\subsection{Sharp contacts and failures of a positive-valuation criterion}
 The coefficients in ascending order from \cite[Section 3]{BGP} are
 \[
 \begin{split}
  P_{-52}&:\ (2^6 3^4,5^6),\\
  P_{-148}&:\ (2^6 3^4 7^4 11^4,85^6),\\
  P_{-244}&:\ (2^{18}3^{12}19^4,786711750553350144,\\
- &\hspace{41mm}94525046763039936,493^6).
+ &\hspace{41mm}94525046763039936,493^6),\\
+ P_{-436}&:\ (2^{18}3^{12}7^{12}31^4,18314519349761523526089682944,\\
+ &\quad10968775518096466071945031872,(17\cdot41\cdot53)^6).
 \end{split}
 \]
+We first exhibit simultaneous geometric contacts. In the table the
+last column lists $P_{-4N}(j_0)/p\bmod p$ in parameter order.
+\[
+\begin{array}{c|c|c|c|c}
+ j_0&p&N&m&\text{quotients}\\ \hline
+ 101&127&13,37&3&21,60\\
+ 11&89&37,61&6&60,7\\
+ 19&83&37,61,109&3&67,44,68
+\end{array}
+\]
+Direct substitution gives these nonzero residues. Euler's criterion
+gives $(-N/p)=-1$ throughout and the marking signs are $(-,-)$,
+$(+,-)$ and $(-,-)$ by row. Thus every valuation is one.
+In the first row $4N_1N_2<4\Delta_p$ forces index one. In the
+second $4N_1N_2<16\Delta_p$ and evenness force index two. Hence
+\[
+ 4\cdot13\cdot37-20^2=1524=12\cdot127,\qquad
+ 4\cdot37\cdot61-22^2=8544=96\cdot89 .
+\]
+The third row gives three contacts in one plane.
+
 At $j_0=331$, $P_{-244}(331)=531290205295143540127003$ has
 valuation two at $83$, where $(-61/83)=-1$. The signs are $(-,+)$,
 so $m=2$ and every norm in the plane is divisible by three.
@@ -720,7 +915,7 @@ At $j_0=49$, $P_{-244}(49)=1954677651388069682377$ has valuation
 one at $61$, with signs $(+,+)$. This is the commuting case.
 Here $1339=13\cdot103$ and $(-61/103)=-1$.
 
-Both nonbranch values are realized over number fields by the moduli
+All five nonbranch values are realized over number fields by the moduli
 description, with good reduction after extension by properness at
 the indicated primes on adding auxiliary level. They are non-CM.
 Indeed even for a nonmaximal CM order the complex lattice is locally
@@ -738,7 +933,7 @@ nonsplit there. By Serre splitting over a one-dimensional ring
 \cite{Bass} the projective module splits into two rank one modules.
 The elliptic factors have supersingular reduction at three,
 contradicting potential smoothness and the Cartier calculation since
-both values are units there. The examples disprove a common
+all five values are units there. The two counterexamples disprove a common
 geometrically corrected operator for every positive valuation.
 They impose no restriction on choosing an unrelated perpendicular
 direction for each individual vector.
@@ -758,54 +953,70 @@ to generate $\OO_L$ locally over $\Z_p$. This is finite by clearing
 denominators and taking an index.
 
 \begin{proposition}\label{detectP}
-In (P) under the finite-place assumptions of Theorem~\ref{main},
-a negative $W_N$ has a positive odd valuation at some inert
-$p\nmid6N$. Such a prime satisfies $(r/p)=1$ for every $r\mid N$.
-More precisely,
+In (P),(R) assume the first row's finite-place hypotheses of
+Theorem~\ref{main}. In (T) assume $v_2(j_0)>-2$ and $v_3(j_0)>-4$
+at every place above the respective prime and require a prime
+$r_0\mid n_1$ with $(r_0/r_1)=(r_0/r_2)=-1$.
+Then a negative $W_N$ has a positive odd valuation at
+$p\nmid6N$ inert in $K$. Such a prime satisfies $(N/p)=1$ and
+$(r/p)=1$ for every prime $r\mid n_1$. Thus $p\equiv3\bmod4$ for
+$D=-4N$ and $p\equiv2\bmod3$ for $D=-3N$. More precisely,
 \[
  \operatorname{sgn}W_N=\prod_{p\nmid6N,\ p\ {\rm inert}}(-1)^{v_p(W_N)} .
 \]
 \end{proposition}
 \begin{proof}
-Fix a real root $\alpha$ and write $B_0=\Q(\alpha)$.
-Its stabilizer in $\Gal(\HH/\Q)$ is generated by $c_2$ and
-complex conjugation by Proposition~\ref{orbit}. Both fix $\sqrt r$
-for each $r\mid N$, so $B_0$ contains every such square root.
-The polynomial norm factors as
+Fix a real root $\alpha$ and put $B_0=\Q(\alpha)$. Its stabilizer
+in $\Gal(\HH/\Q)$ is generated by $c_l$ and conjugation.
+Thus $B_0$ contains all $\sqrt r$ for $r\mid n_1$ and in (R),(T)
+also $\sqrt{r_1r_2}$ by the two matching negative characters. In
+particular $\sqrt N\in B_0$. Taking all pairs of embeddings gives
 \[
  W_N=d_L^{h'}b^{[L:\Q]}
- \Nm_{B_0/\Q}\big(\Nm_{L\otimes B_0/B_0}(j_0-\alpha)\big),
+ \Nm_{B_0/\Q}\big(\Nm_{L\otimes B_0/B_0}(j_0-\alpha)\big)
 \]
-by taking the product over all pairs of embeddings, including when
-the tensor product is disconnected. The prefactors are squares.
+even for a disconnected tensor product. Both prefactors are squares.
 
-At two, $K_2=\Q_2(\sqrt{-1})$ since $N\equiv1\bmod8$.
-The integer $d_L\Nm_{L/\Q}j_0$ is odd by the local hypothesis,
-and dividing $W_N$ by its $h'$-th power gives $1\bmod4$ by
-\eqref{mod} applied to the reciprocal polynomial at $1/j_0$ and
-the integral determinant defining the norm. Thus $W_N$ is a local
-norm (odd units $1\bmod4$ are sums of two squares, by testing
-modulo eight and taking an odd square root). At three,
-$v(\alpha)\ge2>v(j_0)$ implies
-$v(P_D(j_0))=h'v(j_0)$ at every place. Hence $v_3(W_N)$ is even
-and the unramified norm test holds. Under $v(j_0)\le0$ it is zero.
+At $r\mid N$ every completion of $B_0$ contains $K_r$. Indeed
+$\sqrt{-1}\in\Q_r$ for (P),(R), so $\sqrt N$ suffices even at
+$r_1,r_2$. For (T), $-3$ is square at primes of $n_1$. At each
+$r_i$ the subfield generated by $\sqrt{r_0}$ is unramified
+quadratic locally, making every rational unit a square there.
+Norm transitivity thus applies even at primes dividing $W_N$.
 
-At $r\mid N$ every completion of $B_0$ contains $K_r$.
-Indeed it contains $\sqrt r$. If all other factors are squares
-modulo $r$, then $-N/r$ is a square unit in $\Q_r$. Otherwise
-some $\sqrt{r'}$ supplies the unramified quadratic extension in
-which all rational units become squares. Norm transitivity now
-works even when $r\mid W_N$. At infinity the Hilbert symbol
-$(-N,W_N)_\infty$ is the sign. The product formula \cite{Neukirch}
-and the valuation criterion at the remaining nonsplit places prove
+For (P),(R), $K_2=\Q_2(\sqrt{-1})$ since $N\equiv1\bmod8$.
+Divide $W_N$ by the nonzero square
+$b^{[L:\Q]}(d_L\Nm_{L/\Q}j_0)^{h'}$.
+At each place above two every $\alpha/j_0$ has valuation strictly
+greater than one by Proposition~\ref{scale}. Hence so does the
+difference from one of the product of all $1-\alpha/j_0$, over
+all pairs of embeddings into $\ov\Q_2$. This product is rational
+and therefore belongs to $1+4\Z_2$, without any assumption on
+ramification or residue degrees of $L$. Such units are sums of two
+squares by subtracting zero or four to get a unit $1\bmod8$.
+At three the same product is a unit since $v_3(j_0)<2$,
+so $v_3(W_N)$ is even as required for the unramified norm test.
+
+For (T) instead divide by the square $d_L^{h'}P_D(0)^{[L:\Q]}$.
+The product now has factors $1-j_0/\alpha$ with positive valuation
+of $j_0/\alpha$ both at two and at three, for every pair of embeddings.
+Their product differs from one by an element of positive valuation,
+which by rationality has valuation at least one regardless of
+ramification in $L$. Thus the quotient is a unit at two, an unramified
+norm, and lies in $1+3\Z_3$ at three, hence is a square by Hensel's
+lemma. Neither division changes a local norm test.
+
+At infinity the symbol $(-M,W_N)_\infty$ is the sign. The product
+formula \cite{Neukirch} and the unramified valuation criterion give
 the identity. Finally if $(r/p)=-1$ at $p\nmid6N$, every local
-degree of the residue fields of $B_0$ above $p$ is even. The
-valuation formula for norms, valid for fractional elements as well,
-excludes odd valuation.
+residue degree of $B_0$ above $p$ is even for $r\mid n_1$ prime
+or $r=N$, by the indicated square roots. The norm valuation
+formula excludes odd valuation. Combining $(N/p)=1$ with
+$(-M/p)=-1$ gives the asserted congruences by reciprocity.
 \end{proof}
 
 \begin{lemma}\label{degreeone}
-For either family an odd valuation of $W_N$ at an inert $p\notin S_*$
+In any family an odd valuation of $W_N$ at an inert $p\notin S_*$
 yields a contact of Theorem~\ref{common} at a degree-one place of $L$.
 For fixed $p$ at most $[L:\Q]$ planes suffice for all these contacts.
 \end{lemma}
@@ -828,24 +1039,25 @@ has a positive odd inert valuation. Every prime prescribed to split
 is excluded from such a valuation.
 \end{lemma}
 \begin{proof}
-The unique real root is negative, so $W_\ell>0$.
-By \eqref{mod} it is prime to six and $W_\ell\equiv n\bmod4$.
+The unique real root belongs to $I_3$ and all nonreal pairs
+contribute positively. Hence $W_\ell$ has the sign of $n$ and $H$.
+By \eqref{mod} it is prime to six and $|W_\ell|\equiv|n|\bmod4$.
 Proposition~\ref{length} excludes $\ell\mid W_\ell$. Homogenizing
-\eqref{pair} gives $(W_\ell/\ell)=(H/\ell)$ since $h'-1$ is even.
-Quadratic reciprocity gives
+\eqref{pair} gives $(|W_\ell|/\ell)=(|H|/\ell)$ since $h'-1$ is
+even and $-1$ is square modulo $\ell$. Quadratic reciprocity gives
 \[
- \leg{-4\ell}{W_\ell}
- =\leg{-1}{n}\leg{H}{\ell}
- =\leg{-1}{n}\leg{-1}{H}\leg{-\ell}{H}
+ \leg{-4\ell}{|W_\ell|}
+ =\leg{-1}{|n|}\leg{|H|}{\ell}
+ =\leg{-1}{|n|}\leg{-1}{|H|}\leg{-\ell}{|H|}
  =(-1)^{1+v_3(H)}=-1,
 \]
-using $H\equiv3n\bmod4$ and $(-\ell/3)=-1$.
+using $|H|\equiv3|n|\bmod4$ and $(-\ell/3)=-1$.
 Factorization gives the claim.
 \end{proof}
 
 \section{Size and multiplicity of the witnesses}
 \begin{proposition}\label{height}
-Uniformly in both families,
+Uniformly in all four families,
 \begin{equation}\label{heightbound}
  \log|W_N|\ll_{j_0}\sqrt N\log^2(2N).
 \end{equation}
@@ -855,14 +1067,16 @@ Use absolute logarithmic heights $h$ and stable Faltings height $h_F$.
 For each elliptic factor $E_I$ in the complex decomposition, the
 classical invariant $j_{\rm ell}$ is integral and its conjugates
 range once over the $h(K)$ ideal classes by elliptic CM theory
-\cite{Cox}. For a reduced form $[a,2b_1,c]$ of discriminant $-4N$,
-$\Im\tau=\sqrt N/a\ge\sqrt3/2$ and $a\le2\sqrt{N/3}$.
+\cite{Cox}. For a reduced form $[a,b_1,c]$ of discriminant $D$,
+$\Im\tau=\sqrt{|D|}/(2a)\ge\sqrt3/2$ and $a\le2\sqrt{N/3}$.
 The Fourier expansion bounds
 $\log^+|j_{\rm ell}(\tau)|\le2\pi\sqrt N/a+O(1)$, since
 $qj_{\rm ell}$ is bounded on $|q|\le e^{-\pi\sqrt3}$.
-The number of such forms for given $a$ is at most the number of
-ideals of norm $a$, by the map to $(a,-b_1+\sqrt{-N})$ with a
-half-open reduction convention. This number is at most $\tau(a)$,
+The bound is effective by absolute majorization of $E_4^3$
+and the reciprocal product for the modular discriminant
+after removing $q$. For a given $a$ map to the ideals
+$(a,(-b_1+\sqrt D)/2)$ of norm $a$ with a half-open reduction
+convention. Their number is at most $\tau(a)$,
 the divisor function, by prime ideal factorization. Thus
 \[
  h(K)\ll\sqrt N\log(2N),\qquad
@@ -874,23 +1088,31 @@ Silverman's stable height comparison \cite{Silverman} gives
 $h_F(E_I)\ll 1+h(j_{\rm ell})$ as an upper bound.
 Stable height is additive by the Hodge determinant.
 
-For clarity, pass on the fixed compact marked curve to a sufficiently
-high theta level divisible by eight with a symmetric representative of the principal
-polarization. By Pazuki's comparison \cite[Theorem 1.1 and
-Corollary 1.3]{Pazuki}, theta null height is bounded above by
-$O(1+\max(0,h_F))$ for fixed dimension and level. In the period
-form of the comparison the determinant of the imaginary part in
-Siegel fundamental domains is bounded on this compact image for
-all conjugates. With a symmetric theta structure, Mumford's
-theta null theorem \cite[Theorem, p.~83]{Mumford} identifies the
-marked moduli space with a locally closed projective locus.
-The map is therefore nonconstant on
-each component since a fixed polarized object has at most countably
-many markings. Hence its hyperplane pullback $D_\Theta$ has positive
-degree. A fixed multiple minus $j^*\OO(1)$ has positive degree on
-every component. The lower bound for an ample height and functoriality
-\cite{Hindry} yield $h(\alpha)\le C h_\Theta+O(1)$ for every root.
-This argument uses absolute heights throughout.
+Here is an effective comparison with our coordinate. Choose a
+symmetric theta divisor and use Pazuki's theta height at $r=2$,
+the projective height of the half-characteristic theta constants.
+By \cite[Corollary 1.3]{Pazuki} this is
+$O(1+\max(0,h_F))$ with effective constants (absorb a logarithm
+of the height on the left). Put one of the six branch points at
+infinity and write the other five as $a,b,c,d,e$. By the first
+Thomae formula \cite[Section 2.6]{Thomae}, up to a common factor
+and roots of unity, the fourth powers of the even theta constants are
+\[
+ H_{ab}=(b-a)(d-c)(e-c)(e-d)
+\]
+and its permutations. Then
+$H_{ab}H_{cd}/(H_{ac}H_{bd})=((b-a)(d-c)/((c-a)(d-b)))^2$
+up to sign. Permute the six labels using homogeneous brackets
+(the point at infinity has unit brackets with finite points).
+Indeed each label occurs twice in each partition product, so changing
+projective coordinates only introduces a common factor.
+Thus all cross ratios have height at most four times the theta
+height, by the degree eight monomial quotient. After normalization
+of three points to $0,1,\infty$ the other three are cross ratios.
+Evaluating the fixed binary sextic invariants in \eqref{coordinate}
+therefore gives $h(\alpha)\ll1+h_\Theta$ effectively by elementary
+height inequalities \cite{Hindry}. The relevant denominators
+are nonzero since the CM values avoid the branches.
 
 Consequently $h'h(\alpha)\ll\sqrt N\log^2(2N)$. By the primitive
 Mahler identity this left side is
@@ -903,8 +1125,9 @@ $O_{j_0}(N\log(2N))$ follows.
 
 \begin{proposition}\label{capacity}
 Fix squarefree $a\ge1$. For one plane at $p$, count distinct primes
-$q\in[Y,2Y]$ with $aq$ squarefree prime to $6p$ represented by that
-plane. The count is at most
+$q\in[Y,2Y]$ with $aq$ squarefree prime to $6p$ and $Q$ representing $aq$.
+If only $aq\equiv1\bmod4$ are counted and $m=6$, replace $\sqrt{\Delta_p}$ throughout
+the following bounds by $2\sqrt{\Delta_p}$. The basic count is at most
 \begin{equation}\label{cap}
  2^{\omega(a)}(1+4\pi Y/\sqrt{\Delta_p}).
 \end{equation}
@@ -917,14 +1140,22 @@ Choose one vector per $q$. For every $r\mid a$ reduction is
 nonzero by squarefreeness and isotropic for a nondegenerate binary
 form by \eqref{area}. There are at most two such lines. Selecting
 one per prime imposes index $a$ by the Chinese remainder theorem.
+For the strengthened case the pair index is also divisible by two
+by Corollary~\ref{sharp}, hence by $2a$ since $a$ is odd.
 The selected vectors have distinct directions modulo $\pi$.
 Any two span area at least $a\sqrt{\Delta_p}/2$ and their length
 product is strictly below $2aY$ by distinctness. Thus the sine of
 every successive angular gap, including the wraparound, is greater
 than $\sqrt{\Delta_p}/(4Y)$ whenever there are two or more.
+The extra factor two doubles this sine bound in the indicated case.
 Summing the gaps gives the stated bounds. In particular
 $p\ge4Y^2/3$ suffices for uniqueness per sublattice by
-Corollary~\ref{sharp}. Above $Y^2$ the count per sublattice is
+Corollary~\ref{sharp}. For the strengthened $m=6$ case even
+$p\ge Y^2/6$ suffices since $4\Delta_p=96p$. For (T) count $3aq$ instead, using the
+same lines only at primes of $a$. The length product is then
+below $6aY$ so the basic count is
+$2^{\omega(a)}(1+12\pi Y/\sqrt{\Delta_p})$.
+Above $Y^2$ the count per sublattice is
 bounded absolutely. For (S) a ramified prime could account for at
 most one further discriminant even without its exclusion.
 \end{proof}
@@ -1045,8 +1276,11 @@ $r\ge5$ in $S_*$ and all the counted primes $\le Z$.
 Then $\log M\le6K_0\log V_0+O_{S_*}(1)$.
 If the adverse exception of Lemma~\ref{page} occurs, remove the
 condition at the largest prime factor $p_0$ of its conductor.
-Along occurrences $p_0\to\infty$ since the conductors escape every
-fixed bound and divide $24$ times an odd squarefree number.
+Along adverse occurrences this prime tends effectively to infinity. Indeed for any fixed
+$B_1$ a conductor with no larger prime factor is at most
+$24\prod_{5\le r\le B_1,\ r\ {\rm prime}}r$. The effective lower
+gap in Lemma~\ref{page} for this finite range eventually exceeds
+the Page window $O(1/\log Q_0)$.
 Hence $p_0\notin S_*$ eventually. Write $\mathcal R$ for the
 remaining primes, $k'=|\mathcal R|$, $M'=24\prod_{r\in\mathcal R}r$.
 The exceptional character can no longer occur. Thus at least
@@ -1112,13 +1346,26 @@ On $1\le\sigma\le1+t$ the completed logarithmic derivative has
 nonnegative real part by pairing zeros under the functional
 equation in the Hadamard product. Removing the conductor and gamma
 factors gives $L'/L\ge-C\log(2|d_p|)$. As $|d_p|\le24Z$,
-$L(1,\chi)\ll L(1+t,\chi)$. Siegel's theorem \cite{Dav} gives
-$L(1,\chi)\gg |d_p|^{-1/4}$. Thus the proportion at $p_0$ is
-$O(p_0^{-1/4})+o(1)=o(1)$. This contradicts the assignment.
+$L(1,\chi)\ll L(1+t,\chi)$. For the negative fundamental discriminant $d_p$
+we use the effective Goldfeld--Gross--Zagier bound in
+Oesterle's form \cite{Gold,GZ,Oest,GoldSurvey}. For
+$(d_p,5077)=1$ it implies
+\[
+ h(d_p)\gg \log |d_p|
+ \prod_{r\mid d_p,\ r\ {\rm prime}}\left(1-\frac{2\sqrt r}{r+1}\right).
+\]
+Here $h(d_p)$ is the field class number. The displayed weaker
+factors suffice. Each is at least $1-2\sqrt2/3>0$ and there are
+at most three since $d_p$ is supported on $\{2,3,p\}$.
+The coprimality holds eventually by effective escape of $p=p_0$.
+Thus the imaginary quadratic class number formula gives
+$L(1,\chi)\gg(\log p)/\sqrt p$ effectively. The proportion at
+$p_0$ is $O(1/\log p_0)+o(1)$, contradicting the assignment.
+All estimates here are effective, including the height bound.
 \end{proof}
 
 \section{Simultaneous exclusion and separation of angles}\label{sample}
-Choose $F=F_{b'}$ for $b'=3$ or $6$ as in \eqref{angle}. For each
+Choose $F=F_{b'}$ for $b'=2,3,6$ as in \eqref{angle}. For each
 $r\equiv1\bmod24$ fix a prime above it and denote its angle by
 $\theta_r$. Write $\|t\|$ for distance to $\Z$.
 
@@ -1250,46 +1497,73 @@ works, with the original cost constants.
 \end{proof}
 
 \begin{proposition}\label{odd}
-Assume the real-place condition of Theorem~\ref{main}.
-For $a$ chosen as in Lemma~\ref{choose} with appropriate fixed shifts
-there is an open arc of length $\xi/8$ such that $W_{aq}<0$ whenever
-$q\nmid a$ is prime, $q\equiv1\bmod24$ and one of its prime ideals
-in the corresponding $F$ has angle in that arc.
+Choose a row of Theorem~\ref{main} satisfying its real condition.
+For a fixed squarefree factor $B_*$ specified below, and
+$a$ chosen as in Lemma~\ref{choose} with appropriate fixed shifts,
+there is an open arc of length $\xi/8$ such that $W_{B_*aq}<0$
+whenever $q\nmid B_*a$ is prime, $q\equiv1\bmod24$ and one of its
+prime ideals in the chosen field has angle in that arc.
 \end{proposition}
 \begin{proof}
-Fix the side above $q$. Factoring the ideals in Proposition~\ref{orbit}
-shows that on the chosen edge the roots are indexed by distances
+In the first row use (R) and $F_3$ if any real conjugate lies
+in $I_3$, even when there are also positive conjugates. Otherwise
+use (P) and $F_6$. In the second row use (T) and $F_2$.
+Take $B_*=r_1r_2,1,r_1r_2r_0$ respectively. Once fixed, these
+factors are below every sampling pool for large $s$.
+
+Fix the side above $q$. On the chosen edge the roots are indexed by
 $\|\theta_q+z\|$ with
 \[
- z\in\mathcal Z=\left\{\sum_{r\mid a}\pm\theta_r\right\}.
+ z\in\mathcal Z=\left\{\sum_{r\mid B_*a}\pm\theta_r\right\}
 \]
-This uses up the simultaneous conjugation ambiguity. For a real
-conjugate $j_i$ in $I_6$ the number of negative factors is
-$\sum_z{\bf1}_{\|\theta_q+z\|>\lambda_i}$ for a unique
-$0<\lambda_i<1/2$ by monotonicity. For $I_3$ replace $>$ by $<$,
-and add the number $2^{\omega(a)}$ of positive roots, which is even.
-Values below $-16/27$ give even parity, and complex embeddings
-contribute positive paired products. The distinct $j_i$ on the
-active edge give distinct thresholds. Take $\mathcal T$ to be all
-nonzero differences of the signed thresholds $\pm\lambda_i$.
-All jump points $\pm\lambda_i-z$ are now separated by at least
-$\xi/4$, by \eqref{sep} for the same endpoint and \eqref{shift}
-otherwise. There is at least one jump, and every jump reverses
-parity. An adjacent open subarc of length $\xi/8$ has odd parity.
-Conjugating the side of $q$ preserves the multiset of distances.
+by Proposition~\ref{orbit}. This removes simultaneous conjugation.
+Each real value $j_i$ on that edge has a unique threshold
+$0<\lambda_i<1/2$. Its negative factors on the edge are counted by
+$\sum_z{\bf1}_{\|\theta_q+z\|>\lambda_i}$ in $I_2,I_6$, and with
+$<$ in $I_3$, by the directions of the three parametrizations.
+Other edges contribute even parity since each populated edge has
+an even number of roots and lies entirely on one side of any
+value off it. Nonreal pairs of roots or embeddings contribute
+positively.
 
-For one threshold even \eqref{sep} alone suffices. A close pair
-from opposite endpoints at distance below $\xi/4$ determines a
-difference vector in $\{0,\pm2\}^{\omega(a)}$. Two distinct such
-vectors would contradict \eqref{sep}. The zero vector is impossible
-for large $s$ since $\|2\lambda_i\|>0$. A nonzero vector fixes at
-least one source sign, so at most half of the jumps from the positive
-endpoint can have such a neighbor. An isolated jump again suffices.
+Let $E_*$ be the differences of signed thresholds $\pm\lambda_i$,
+including zero. We choose the fixed factors so that no nonzero
+coefficient vector $b_r\in\{0,\pm2\}$ on them has
+$\sum b_r\theta_r\in E_*$. Indeed all split prime angles in the
+chosen field are independent modulo one over the integers. An
+integral relation, after conjugating negative terms and multiplying
+by a totally positive unit, would give a rational generator with
+unequal conjugate ideal exponents. Take more than $|E_*|$ disjoint
+candidate blocks. They exist by Dirichlet's theorem, choosing in
+(T) the additional prime by the Chinese remainder theorem with both
+nonresidue requirements. For each nonzero difference at most one
+block fails by subtraction. Thus one may try $13,37$ or $17,41,97$
+first, without assuming a prescribed block works for arbitrary
+thresholds. This costs $O_{j_0}(1)$ in log product.
+
+Use as $\mathcal T$ all nonzero differences between $E_*$ and
+the fixed coefficient sums. For two distinct jumps
+$\pm\lambda_i-z$ the difference of their fixed parts is either
+nonzero, when \eqref{shift} applies, or zero, when signed thresholds
+and fixed signs coincide. In the latter case \eqref{sep} applies
+to the nonzero remaining vector. Here the $j_i$ are distinct
+since $L=\Q(j_0)$. Thus all jumps are separated by at least
+$\xi/4$. Each reverses parity. An adjacent open subarc of length
+$\xi/8$ has odd parity. Conjugating the side of $q$ preserves
+the multiset of distances.
 \end{proof}
 
 \section{Primes in short arcs with congruences}\label{sector}
+Coleman \cite{Cole} treats primes represented by binary quadratic
+forms. Khale, O'Kuhn, Panidapu, Sun and Zhang \cite{Khale} treat
+short intervals, sectors and progressions in number fields.
+Our fixed norm modulus $24$ shares primes with every field
+discriminant here. We give a direct specialization using rational
+progressions at frequency zero and proving the shrinking-arc
+estimates below.
+
 \begin{proposition}\label{arc}
-For either field $F$ in Section~\ref{sample} there is an effective
+For each field $F$ in Section~\ref{sample} there is an effective
 absolute $c_8>0$ such that for large $Y$ every arc of length
 \[
  1\ge w\ge\exp(-c_8 V_0/\log V_0),\qquad V_0=\log Y ,
@@ -1305,16 +1579,18 @@ signs of generators.
 For every nonzero integral ideal $\mathfrak a=(\alpha)$ write
 $n=\Nm\mathfrak a$, $\epsilon=\epsilon_{b'}$ and
 $v(\mathfrak a)=\log|\alpha/\alpha'|/(2\log\epsilon)\bmod1$.
-Ordinary class number one and the full unit group make this
-well-defined and additive. We do not assume narrow class number
-one. For a character $\chi\bmod24$ and $m\in\Z$ put
+In $F_2$ always take a totally positive generator, possible by
+the negative norm unit. In $F_3,F_6$ take the first embedding
+positive. Any two permitted generators differ by a totally positive
+unit, and the rule is multiplicative, giving a well-defined
+additive angle. For a character $\chi\bmod24$ and $m\in\Z$ put
 \[
  L_{m,\chi}(z)=\sum_{\mathfrak a}
  \chi(n)e(mv(\mathfrak a))n^{-z},\qquad \Re z>1 .
 \]
 Unique factorization gives an absolutely convergent Euler product.
 Choose the generator with first embedding positive and $0\le v<1$.
-The second embedding may have either sign. In either region and
+The second embedding may have either sign in $F_3,F_6$. In each allowed region and
 each residue class modulo $24\OO_F$, the number up to norm $X$
 with $v$ in any interval $J$ is $c|J|X+O(\sqrt X)$ with $c$
 independent of $J$. Use the Jacobian argument of
@@ -1494,7 +1770,8 @@ Take the constants of Lemma~\ref{choose} and set
 Suppose that fewer than $e^{\delta s/2}$ eligible primes lie in
 $(e^{\delta s/2},x]$. Then the total eligible up to $x$, including
 smaller ones, is below $2e^{\delta s/2}$. Here eligible means
-superspecial at a degree-one moduli place and outside $S_*$.
+superspecial at a degree-one moduli place, outside $S_*$ and satisfying
+the chosen congruence.
 Consequently the set
 \[
  \PP=(S_*\setminus\{2,3\})\ \cup\
@@ -1502,19 +1779,19 @@ Consequently the set
 \]
 has at most $e^{\delta s}$ elements, all at most $e^s$ for large $x$.
 Apply Lemma~\ref{choose} and Proposition~\ref{odd}. Since
-$\log s\le\log V_0$ eventually, we have $a\le Y^{1/100}$ and
-$2^{\omega(a)}\le e^{s/8}$. Every sampled prime is less than $Y$.
+$\log s\le\log V_0$ eventually, we have $B_*a\le Y^{1/100}$ and
+$2^{\omega(B_*a)}\le e^{s/8}$. Every sampled prime is less than $Y$.
 The negative arc has length $w=e^{-s/16}/8$ and
 $s=o(V_0/\log V_0)$. Proposition~\ref{arc} gives
 $\gg e^{-s/16}Y/V_0$ distinct $q$, hence distinct fundamental
 discriminants. By \eqref{heightbound},
 \[
- \log |W_{aq}|\ll_{j_0}Y^{101/200}\log^2(2Y)<\log x .
+ \log |W_{B_*aq}|\ll_{j_0}Y^{101/200}\log^2(2Y)<\log x .
 \]
 For each $q$, Proposition~\ref{detectP} supplies an odd inert prime,
 and \eqref{cost} excludes every member of $\PP$. Thus it lies outside
 $S_*$ and is eligible by Lemma~\ref{degreeone}, so it exceeds $e^s$.
-By \eqref{cap} in at most $[L:\Q]$ groups per prime the total number
+By \eqref{cap} and its (T) variant in at most $[L:\Q]$ groups per prime the total number
 of assigned discriminants is
 \[
  \ll_L e^{\delta s/2+s/8}(1+Ye^{-s/2})
@@ -1528,19 +1805,56 @@ $c_0=\delta\kappa/6$ for large $x$. Finally
 $u/(\log u)^3\to\infty$ proves the fixed-power assertion.
 \end{proof}
 
+\begin{corollary}[Conditional on Dirichlet GRH]\label{grh}
+Under the hypotheses of Theorem~\ref{main}, assuming GRH for
+Dirichlet $L$-functions, the same conclusion including the lower
+cutoff holds with the right side of \eqref{lower} replaced by
+\[
+ \exp\left(c\frac{\log_2 x}{\log_3 x}\right)
+\]
+for an effective absolute $c>0$.
+\end{corollary}
+\begin{proof}
+Use a single pool $[s^A,2s^A]$ with $A$ sufficiently large and
+$r\equiv1\bmod24$. For $5\le p\le e^s$ the eight twists of
+$(\cdot/p)$ by characters modulo $24$ are nonprincipal by CRT.
+The GRH explicit formula \cite{Dav,IK} bounds each prime sum
+weighted by $\log r$ by $O(s^{A/2}\log^2(24ps^A))$ uniformly.
+Indeed truncate at height $s^A$ at half-integer endpoints,
+sum $1/|\rho|$ using the unit-height count, and discard prime
+powers and imprimitive Euler factors. This is $o(s^A)$ for $A>4$.
+The fixed progression theorem and partial summation therefore give
+a nonresidue proportion exceeding $1/5$ uniformly, allowing one
+zero symbol. Take $\lceil10(\delta s+\log s)\rceil$ independent
+draws. The first union bound of Lemma~\ref{choose} now finishes
+exclusion and $\log a\ll s\log s$. Its separation proof applies
+verbatim with $u=A\log s$ throughout, taking $A\ge A_0$ and
+$\delta$ small as there. Disjointness follows from
+$O(s^2\log s/s^A)=o(1)$. Fixed shifts and factors cost the same
+as before.
+
+Set $s=\kappa V_0/\log V_0$. Choose $\kappa>0$ so small that
+$B_*a\le Y^{1/100}$ eventually and $\kappa/16<c_8$.
+Then $e^{-s/16}/8$ still exceeds the minimum arc width.
+All other comparisons above use only $\log V_0=o(s)$ and
+$s=o(V_0)$, giving $c=\delta\kappa/2$. Thus the extra logarithm
+in the unconditional denominator comes from summing the costs
+of the sampling scales.
+\end{proof}
+
 \subsection{Effectivity and limits}
-The absolute constant uses only the sampling and sector estimates.
+The absolute constant in Theorem~\ref{main} uses only the sampling
+and sector estimates.
 Through Corollary~\ref{pool}, Theorem~\ref{main} uses the
 favorable-sign branch of the effective Landau--Page theorem.
 The constant is effective because a possible exceptional zero
-helps in this branch. Neither Siegel's bound nor
-the adverse-sign repulsion argument enters Theorem~\ref{main}.
+helps in this branch. The adverse-sign repulsion argument is unnecessary for Theorem~\ref{main}.
 All choices of absolute margins are by strict inequalities with
 effective constants. The onset depends also on the excluded primes,
 height comparison and the separation of a fixed finite set of real
 thresholds. For fixed data one can use any certified lower bound
-for the gaps between signed thresholds including zero. Such bounds
-can be obtained by bracketing on each open edge: the inverse of the
+for the gaps between signed thresholds including zero. To bracket
+them on each open edge, recall that the inverse of the
 normalized triangle map is the classical Schwarz triangle function.
 For the compact $(4,6,2)$ triangle of discriminant six, Yang
 \cite{Yang} gives the Schwarzian equation. After permuting vertices
@@ -1552,14 +1866,9 @@ Power series inside ordinary discs with analytic continuation along
 compact subintervals compute the map to arbitrary accuracy (use a
 local Frobenius basis at an endpoint). The ray parameter then gives
 \eqref{angle}. All gaps used are strictly positive, so interval
-refinement terminates. For height comparison one may equivalently
-use polynomial relations on the fixed theta image: over the function
-field the coordinate is algebraic, and clearing denominators gives
-a homogeneous coefficient tuple in theta coordinates, nonzero away
-from finitely many points on each curve. The elementary polynomial
-root height bound gives a linear height inequality there, and the
-exceptional finite images can be handled separately. We give no
-numerical bound for the starting $x$ or claim of optimal order.
+refinement terminates. For fixed blocks one can search in parallel for certified
+positive gaps among the disjoint candidates above, since one succeeds.
+We give no numerical bound for the starting $x$ or claim of optimal order.
 
 The plane calculation needs a nonbranch value rational in the residue
 field. Odd inert norm valuations recover this for general $L$ even
@@ -1569,15 +1878,14 @@ left multiplication embeds it in $\mathrm{GL}_4(\Z)$ and reduction
 modulo three is injective on finite subgroups (the binomial expansion
 raises the exact congruence depth by one under cubing, and preserves
 it under powers prime to three). Formula \eqref{collision} cannot
-be applied across unrelated planes. For a different fundamental
-discriminant a trace-zero generator such as $2\omega-\mathrm{Tr}(\omega)$
-may require new factors at two. Ring class conductors can introduce
-inertia and invalidate the two-element Frobenius pairing.
+be applied across unrelated planes. Ring class conductors can introduce inertia and invalidate
+the two-element Frobenius pairing.
 
-If all real values lie below $-16/27$, or there are none, the sign
-in (P) is positive. Active values on both edges would require
-control of the joint sign in two fields. The separate sector
-estimates give no such assertion. The local rules for other algebra
+Without real embeddings the sign is positive. The two rows need
+different local tests. For example if $v_3(j_0)=-4$, a factor
+$1-j_0/\alpha$ in (T) need not be forced into the principal units
+by our bounds. We assert no unrestricted local statement.
+The local rules for other algebra
 discriminants, other branch configurations or the other criteria
 in \cite{Chen} are not addressed here.
 
@@ -1605,9 +1913,14 @@ We use exact rational arithmetic in
 \texttt{scripts/verify\_certificates.py}. For the six values
 $N=13$, $37$, $61$, $73$, $7081$ and $1366633$, reduction of
 positive binary forms gives class numbers $2,2,6,4,64,320$ and the counts on $(I_3,I_6)$
-are $(1,0)$ three times, then $(1,1),(2,2),(4,4)$. The three
-polynomials in Section~\ref{ram} have respective root sets
-$\{10\},\{9\},\{22,49\}$ modulo their primes.
+are $(1,0)$ three times, then $(1,1),(2,2),(4,4)$. For $D=-4N$ and $N=481,35113$ the counts on $(I_3,I_6)$
+are $(2,0),(4,0)$. For $D=-3N$ and $N=73,7081,1366633$ the
+class numbers are $4,32,576$ and the counts on $(I_2,I_6)$ are
+$(1,1),(2,2),(4,4)$. For $N=697,67609$ these become $12,80$
+and $(2,0),(4,0)$. Here $697=17\cdot41$ serves only to check
+real orbits. It lacks the auxiliary prime of Proposition~\ref{detectP}.
+The four polynomials in Section~\ref{ram} have respective root sets
+$\{10\},\{9\},\{22,49\},\{48,64\}$ modulo their primes.
 For the seventeen primes
 \[
  5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,83
@@ -1641,6 +1954,9 @@ les th\'eor\`emes de \v Cerednik et de Drinfeld,
 \bibitem{Chen} Fangu Chen, Superspecial primes for QM abelian
 surfaces over real number fields, 2025,
 \href{https://arxiv.org/abs/2511.07814v1}{arXiv:2511.07814v1}.
+\bibitem{Cole} M. D. Coleman, The distribution of points at which
+binary quadratic forms are prime, \emph{Proc. London Math. Soc.}
+(3) \textbf{61} (1990), 433--456.
 \bibitem{Cox} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$},
 second edition, Wiley, 2013.
 \bibitem{Dav} H. Davenport, \emph{Multiplicative Number Theory},
@@ -1655,6 +1971,15 @@ supersingular primes for every elliptic curve over $\Q$,
 \emph{Invent. Math.} \textbf{89} (1987), no.~3, 561--567.
 \bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro},
 AMS, 2010.
+\bibitem{FM} E. Fouvry and M. R. Murty, On the distribution of
+supersingular primes, \emph{Canad. J. Math.} \textbf{48} (1996), 81--104.
+\bibitem{Gold} D. Goldfeld, Gauss' class number problem for imaginary
+quadratic fields, \emph{Bull. Amer. Math. Soc.} \textbf{13} (1985), 23--37.
+\bibitem{GoldSurvey} D. Goldfeld,
+\href{https://www.math.columbia.edu/~goldfeld/GaussProblem.pdf}{The
+Gauss class number problem for imaginary quadratic fields}, Section 1.
+\bibitem{GZ} B. H. Gross and D. B. Zagier, Heegner points and derivatives
+of $L$-series, \emph{Invent. Math.} \textbf{84} (1986), 225--320.
 \bibitem{Gallagher} P. X. Gallagher, A large sieve density estimate near
 $\sigma=1$, \emph{Invent. Math.} \textbf{11} (1970), 329--339.
 \bibitem{Hindry} M. Hindry and J. H. Silverman,
@@ -1664,6 +1989,9 @@ AMS, 2004.
 \bibitem{Katz} N. Katz, Serre--Tate local moduli,
 in \emph{Surfaces alg\'ebriques}, Lecture Notes in Math. 868, Springer, 1981,
 138--202.
+\bibitem{Khale} T. Khale, C. O'Kuhn, A. Panidapu, A. Sun and S. Zhang,
+A Bombieri--Vinogradov theorem for primes in short intervals and small
+sectors, \emph{J. Number Theory} \textbf{229} (2021), 142--167.
 \bibitem{KR} K. Keating and D. P. Roberts, Intersection numbers of
 Heegner divisors on Shimura curves, \emph{Pure Appl. Math. Q.}
 \textbf{4} (2008), no.~4, Part 1, 1165--1204.
@@ -1671,8 +1999,9 @@ Heegner divisors on Shimura curves, \emph{Pure Appl. Math. Q.}
 \emph{Proc. London Math. Soc.} \textbf{105} (2012), 891--920.
 \bibitem{Mol} S. Molina, Ribet bimodules and the specialization of
 Heegner points, \emph{Israel J. Math.} \textbf{189} (2012), no.~1, 1--38.
-\bibitem{Mumford} D. Mumford, On the equations defining abelian varieties. II,
-\emph{Invent. Math.} \textbf{3} (1967), no.~2, 75--135.
+\bibitem{Thomae} J. Bernatska, General derivative Thomae formula
+for singular half-periods,
+\href{https://arxiv.org/abs/1904.09333v3}{arXiv:1904.09333v3}.
 \bibitem{Lehner} J. Lehner, Note on the Schwarz triangle functions,
 \emph{Pacific J. Math.} \textbf{4} (1954), no.~2, 243--249.
 \bibitem{Neukirch} J. Neukirch, \emph{Algebraic Number Theory}, Springer, 1999.
@@ -1680,6 +2009,8 @@ Heegner points, \emph{Israel J. Math.} \textbf{189} (2012), no.~1, 1--38.
 \href{https://github.com/OmoriRay/Quantitative-Quaternionic-CM-Reductions}{%
 Quantitative Prescribed CM Reductions for Quaternionic Abelian Surfaces},
 independent manuscript.
+\bibitem{Oest} J. Oesterl\'e, Le probl\`eme de Gauss sur le nombre
+de classes, \emph{Enseign. Math.} \textbf{34} (1988), 43--67.
 \bibitem{Oort} F. Oort, Which abelian surfaces are products of elliptic
 curves?, \emph{Math. Ann.} \textbf{214} (1975), no.~1, 35--47.
 \bibitem{Pazuki} F. Pazuki, Theta height and Faltings height,
@@ -1691,6 +2022,8 @@ curves?, \emph{Math. Ann.} \textbf{214} (1975), no.~1, 35--47.
 Princeton University Press, 1971.
 \bibitem{Silverman} J. H. Silverman, Heights and elliptic curves,
 in \emph{Arithmetic Geometry}, Springer, 1986, 253--265.
+\bibitem{Stank} J. Stankewicz, Twists of Shimura curves, 2012,
+\href{https://arxiv.org/abs/1208.3594}{arXiv:1208.3594}.
 \bibitem{Tate} J. Tate, Endomorphisms of abelian varieties over finite
 fields, \emph{Invent. Math.} \textbf{2} (1966), no.~2, 134--144.
 \bibitem{TZ} J. Thorner and A. Zaman,
