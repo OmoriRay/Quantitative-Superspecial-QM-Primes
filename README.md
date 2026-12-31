@@ -1,8 +1,10 @@
 # Quantitative Superspecial Primes for QM Surfaces of Discriminant Six
 
-Preprint v2.1.0, December 31, 2026.
+Preprint v3.0.0, December 31, 2026.
 
 **Sole responsible author** omoriray
+
+Independent AI review of v3.0.0 is pending.
 
 [Paper](paper/main.pdf) | [Source](paper/main.tex) | [Submission PDF](paper/tlms-submission.pdf) | [Repository](https://github.com/OmoriRay/Quantitative-Superspecial-QM-Primes)
 
@@ -11,22 +13,38 @@ Preprint v2.1.0, December 31, 2026.
 ## Results
 
 We count rational primes with a good superspecial place for a non-CM
-genus two Jacobian with maximal quaternionic multiplication of
+abelian surface with maximal quaternionic multiplication of
 discriminant six. Write `log_i` for the i-fold natural logarithm.
 
 **Theorem A.** For all sufficiently large x the count is at least
 `exp(c log_2(x)/(log_3(x))^2)` with an effective absolute c > 0.
 Primes can exceed this same bound, avoid any fixed finite set and
 give a degree-one place of the moduli field. Choose any applicable
-row. Use v(p) = 1 at every place above the indicated prime.
+row. Any real embedding of the moduli field suffices. There are
+no valuation conditions on j above two or three.
 
-| Some real conjugate of j | v above 2 | v above 3 | Primes |
-| --- | --- | --- | --- |
-| (-16/27,0) or (0,infinity) | < 3 | < 2 | 3 mod 4 |
-| (-infinity,-16/27) | > -2 | > -4 | 2 mod 3 |
+| Some real conjugate of j | Primes |
+| --- | --- |
+| (-16/27,0) or (0,infinity) | 3 mod 4 |
+| (-infinity,-16/27) | 2 mod 3 |
 
 Other real conjugates are unrestricted. Both rows give separate
-counts when both apply. The finite endpoints are CM.
+counts when both apply. The finite endpoints are CM. The examples
+-8/17, 8 and -5/4 lie at the former two-adic cutoffs.
+
+The auxiliary product is `B_* = 23*47*313*b_*`, with `b_*` equal to
+1, `13*37` or `17*41` in (P), (R) or (T). For `N = B_* a q`, each prime
+of `a q` is 1 mod 24. Real genus radicals put the local CM field inside
+every completion of the real root field over 6N. This supplies the
+local norms for arbitrary j, including poles. The norm uses every
+tensor component. Pairing 23 and 47 restores positive generator
+norms on the two affected edges. Fixed angular translations preserve
+a nonzero jump modulo two even when some labels coincide.
+
+**Theorem A scope.** The sign is positive for a totally imaginary
+moduli field. This limits the argument and gives no necessity
+claim for superspecial reduction. The two prime sets may overlap.
+No optimal order of growth is asserted.
 
 **Theorem B.** For reduced j = n/d in (-infinity,-16/27) or
 (0,infinity), d > 0, gcd(n,6) = 1 and v_3(27n+16d) even,
@@ -44,13 +62,11 @@ even and ramified valuations.
 
 ## Conditional transfer and auxiliary splitting
 
-The extension received an independent AI review, not formal peer review.
-Theorems A-C
-remain unconditional. Assume **(ZF)**, that every primitive
+Theorems A-C remain unconditional. Assume **(ZF)**, that every primitive
 nonprincipal quadratic Dirichlet L-function is nonzero for
 `Re z > 31/32`, at every height and conductor. This suffices to
-improve Theorem A to `exp(c log_2(x)/log_3(x))` with the same
-local conditions, prime restrictions and improved lower cutoff.
+improve Theorem A to `exp(c log_2(x)/log_3(x))` for every real moduli
+embedding, with the same prime restrictions and improved lower cutoff.
 Dirichlet GRH implies (ZF).
 
 [Cureton and Thorner, v2, Corollary 1.2](https://hexagonmath.org/pdf/2610.00200v2#page=3)
@@ -96,10 +112,24 @@ arbitrary S in this range. With `sum_{p in S} log p <= s log s`,
   retains its single-prime witness restriction and Theorem C its
   independent local content.
 
-The proof uses real quadratic fields of discriminants 8, 12 and 24.
-No numerical onset is supplied. The paper distinguishes the qualitative
-work of Baba and Granath, Chen and Xue and the author's independent
-[fixed-field conductor work](https://github.com/OmoriRay/Quantitative-Quaternionic-CM-Reductions).
+## Relation to earlier work
+
+[Baba and Granath](https://archive.mpim-bonn.mpg.de/id/eprint/2687/1/preprint_2006_45.pdf)
+and [Chen, Theorems 1.1 and 1.2](https://arxiv.org/pdf/2511.07814v1)
+give qualitative results with local hypotheses.
+[Xue, Theorems 1.1 and 1.3](https://hexagonmath.org/pdf/2612.05851v1)
+already covers qualitative infinitude here via isogeny to the complex
+conjugate and gives additional inertness results. Xue also uses
+local norms and real signs.
+
+[Chen, arXiv:2612.35850v1, Theorems 1.1 and 6.1](https://arxiv.org/abs/2612.35850v1)
+treats supersingular reduction for Kuga-Satake varieties, qualitatively
+and quantitatively under Hecke GRH, respectively. The totally real
+base F differs from Q and the quaternion algebra splits at every
+finite place. These theorems do not apply directly to the rational
+algebra ramified at 2 and 3. The author's
+[fixed-field conductor work](https://github.com/OmoriRay/Quantitative-Quaternionic-CM-Reductions)
+has a different scope. No priority claim or numerical onset is given.
 The unconditional results use no unpublished manuscript as a premise.
 
 ## Reproduction
@@ -113,11 +143,14 @@ node .github/check.mjs
 ```
 
 The second command compiles both editions, encodes the PDF streams as
-ASCII, checks the public file set, metadata, logs and page content, and
-reruns the certificates. CI also compares page content with the committed
-PDFs. For a manual build use the following commands.
+ASCII, verifies that the files agree outside the trailer IDs, normalizes
+those IDs and checks byte equality. It also checks the public file set,
+metadata, logs and page content and reruns the certificates. CI also
+compares page content with the committed PDFs. For a manual build,
+use the same timestamp for both editions.
 
 ```sh
+export SOURCE_DATE_EPOCH=1798675200
 tectonic -X compile --keep-logs paper/main.tex
 tectonic -X compile --keep-logs paper/tlms-submission.tex
 node scripts/ascii-pdf.mjs
@@ -126,24 +159,27 @@ node scripts/ascii-pdf.mjs
 The identical TeX sources use ASCII throughout. The original
 `scripts/round1_probe.py` is preserved. The extended checks replay its
 17 primes, 43 orders and 16045 pairs, independently test Gram matrices,
-and reject altered inputs. The separate Family T check at p = 167,
-m = 6 verifies an algebraic plane witness for B_* = 17*41*97 and
+and reject altered inputs. The legacy Family T check at p = 167,
+m = 6 verifies an algebraic plane witness for the old factor 17*41*97 and
 q = 337, 409, including maximal-order membership of both half-integral
 generators. It does not establish geometric contact.
 The simultaneous example checks all 15 nonzero dual tests and
 all 16 patterns at 5, 7, 11 and 13, including loss of a basis prime.
 For `C = 17*41*97` it verifies that `a = 1657*1033` splits all four
 primes in `Q(sqrt(Ca))` while 1657 is a nonresidue at each.
-The new checks also test the strict exponent and sampling margins.
-The checks also enumerate real rays and reduced
-forms, test local identities and check the four polynomials tabulated in
+The tests cover the strict exponent and sampling margins. For the
+three new fixed products and the -3N neighbor, they enumerate reduced
+forms and compare a direct ray search with exact Pell unit reduction
+of signed products. Other checks cover the bad places, signed genus
+characters, tensor factors, and angular clusters with exact and near
+coincidences. They also check the four polynomials tabulated in
 [Baba and Granath, Section 3](https://archive.mpim-bonn.mpg.de/id/eprint/2687/1/preprint_2006_45.pdf#page=6). The four counts are
 
 ```text
-independent_recomputations=19221
-algebraic_identities=132331
-input_mutations=74086
-source_bindings=123
+independent_recomputations=20065
+algebraic_identities=145167
+input_mutations=76385
+source_bindings=159
 ```
 
 Recomputations compare calculated values with reference values or a

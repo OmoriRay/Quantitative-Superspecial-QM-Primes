@@ -9,7 +9,7 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Quantitative Superspecial Primes for QM Surfaces of Discriminant Six';
 const url = 'https://github.com/OmoriRay/Quantitative-Superspecial-QM-Primes';
-const version = '2.1.0';
+const version = '3.0.0';
 const iso = '2026-12-31';
 const date = 'December 31, 2026';
 const author = 'omoriray';
@@ -67,6 +67,7 @@ function metadata() {
   assert.equal(z.related_identifiers[0].identifier, url);
   assert(!('doi' in z));
   assert.match(z.description, /OpenAI Codex/);
+  assert(z.description.includes('without valuation conditions at two or three'));
   const cff = read('CITATION.cff').replaceAll('\r\n', '\n');
   assert.doesNotMatch(cff, /^ *doi:/m);
   assert.deepEqual(cff.match(/^ *title:.*$/gm), ['title: "' + title + '"', '  title: "' + title + '"']);
@@ -81,6 +82,15 @@ function metadata() {
   assert.deepEqual(md.match(/^(?:# |Preprint v|\*\*Sole responsible author\*\*).+$/gm),
     ['# ' + title, release, '**Sole responsible author** ' + author]);
   assert(md.includes(url) && md.includes('OpenAI Codex'));
+  assert(md.includes('Independent AI review of v' + version + ' is pending.'));
+  assert(md.includes('no valuation conditions on j above two or three.'));
+  assert.deepEqual(md.match(/^\| .+ \|$/gm), [
+    '| Some real conjugate of j | Primes |', '| --- | --- |',
+    '| (-16/27,0) or (0,infinity) | 3 mod 4 |', '| (-infinity,-16/27) | 2 mod 3 |'
+  ]);
+  for (const ref of ['2511.07814v1', '2612.05851v1', '2612.35850v1']) {
+    assert(md.includes(ref) && read(editions[0] + '.tex').includes(ref));
+  }
   assert(read('LICENSE').includes('Copyright (c) 2026 ' + author));
 }
 
@@ -110,6 +120,9 @@ function paper() {
   assert.deepEqual(new Set(cites), new Set(keys), 'Citation mismatch');
   assert.deepEqual(matches(/\\begin\{theorem\}\\label\{([^}]+)\}/g), ['main', 'single', 'common']);
   assert(tex.includes(String.raw`\begin{corollary}[Conditional on Dirichlet GRH]\label{grh}`));
+  const main = tex.split(String.raw`\begin{theorem}\label{main}`)[1].split(String.raw`\begin{theorem}\label{single}`)[0];
+  assert.doesNotMatch(main, /v_\{?[23]|finite-place hypotheses/);
+  assert(main.includes('valuations of $j_0$ above two or three.'));
   console.log('Metadata and TeX sync PASS, ' + labels.length + ' labels, ' + keys.length + ' references');
 }
 
@@ -167,6 +180,7 @@ const content = editions.map((base, i) => {
   return rebuilt;
 });
 assert.deepEqual(content[0], content[1], 'PDF pages differ');
+assert(read(editions[0] + '.pdf') === read(editions[1] + '.pdf'), 'PDF bytes differ');
 const certificates = capture(process.platform === 'win32' ? 'python' : 'python3',
   ['-E', '-B', 'scripts/verify_certificates.py']);
 process.stdout.write(certificates);

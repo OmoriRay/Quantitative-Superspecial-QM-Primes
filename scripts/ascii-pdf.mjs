@@ -1,6 +1,7 @@
 // Re-encode the Flate streams emitted by Tectonic's xdvipdfmx PDF 1.5 writer.
 // Object-stream offsets are internal to the decoded data and stay unchanged.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { deflateSync, inflateSync } from 'node:zlib';
 
@@ -50,10 +51,21 @@ function encode(bytes) {
   return output;
 }
 
-for (const edition of ['main', 'tlms-submission']) {
-  const path = new URL('../paper/' + edition + '.pdf', import.meta.url);
+// Compare the entire files before changing the two fixed-width trailer IDs.
+// The ID depends on the output name even with a fixed SOURCE_DATE_EPOCH.
+const editions = ['main', 'tlms-submission'].map(name => {
+  const path = new URL('../paper/' + name + '.pdf', import.meta.url);
   const bytes = readFileSync(path);
-  if (bytes.subarray(0, 16).toString('latin1') === '%PDF-1.5\n%ASCII\n') continue;
-  writeFileSync(path, encode(bytes), 'ascii');
-  console.log(edition + '.pdf converted to ASCII');
-}
+  const pdf = bytes.subarray(0, 16).toString('latin1') === '%PDF-1.5\n%ASCII\n'
+    ? bytes.toString('latin1') : encode(bytes);
+  const trailer = /\/Type\/XRef\/ID\[<([0-9a-f]{32})><\1>\]/g;
+  assert.equal([...pdf.matchAll(trailer)].length, 1, 'Unexpected trailer ID in ' + name);
+  const blank = pdf.replace(trailer, '/Type/XRef/ID[<' + '0'.repeat(32) + '><' + '0'.repeat(32) + '>]');
+  return { path, blank };
+});
+const [{ blank }, other] = editions;
+assert(blank === other.blank, 'PDF editions differ outside the trailer IDs');
+const id = createHash('sha256').update(blank, 'ascii').digest('hex').slice(0, 32);
+const normalized = blank.replace(/\/Type\/XRef\/ID\[<0{32}><0{32}>\]/, '/Type/XRef/ID[<' + id + '><' + id + '>]');
+for (const { path } of editions) writeFileSync(path, normalized, 'ascii');
+console.log('ASCII PDF editions identical after trailer ID normalization');

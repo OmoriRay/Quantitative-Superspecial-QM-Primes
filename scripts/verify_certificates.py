@@ -603,9 +603,58 @@ def new_contacts():
     recompute("single", -53*197, base.evaluate(POLYS[13], -1), 53*197)
 
 
+def paired_rays(field, factors, extra_three):
+    # Fold only complete products, using Pell units and no logarithms.
+    generators = {
+        2: {23: (5, 1), 47: (7, 1), 313: (21, 8), 17: (5, 2), 41: (7, 2)},
+        3: {23: (2, 3), 47: (1, 4), 313: (19, 4), 13: (4, 1), 37: (7, 2)},
+        6: {23: (1, 2), 47: (7, 4), 313: (23, 6)},
+    }[field]
+    e, f = {2: (3, 2), 3: (2, 1), 6: (5, 2)}[field]
+    bound = 2 if field == 2 else 3
+
+    def mul(u, v):
+        x, y = u
+        a, b = v
+        return x*a+field*y*b, x*b+y*a
+
+    def norm(u):
+        return mul(u, (u[0], -u[1]))[0]
+
+    if extra_three:
+        # (3+sqrt(6))^2 = 3 epsilon_6, hence the half turn.
+        recompute("paired", mul((3, 1), (3, 1)), (3*e, 3*f), (3, 0))
+    rays = Counter()
+    for signs in product((-1, 1), repeat=len(factors)):
+        u = (3, 1) if extra_three else (1, 0)
+        for r, sign in zip(factors, signs):
+            a, b = generators[r]
+            negative = field != 2 and r in (23, 47)
+            target = -r if negative else r
+            v = (-a, b) if negative and sign < 0 else (a, sign*b)
+            recompute("paired", norm(v), target, -target, norm((v[0]+1, v[1])))
+            require("paired", v[1] > 0 if negative else v[0] > 0)
+            u = mul(u, v)
+        n = prod(factors)*(3 if extra_three else 1)
+        certify("paired", norm(u), n, -n, n//23)
+        x, y = u[0], abs(u[1])
+        require("paired", x > 0)
+        while x <= bound*y:
+            xx, yy = mul((x, y), (e, -f))
+            require("paired", 0 < xx < x)
+            x, y = xx, abs(yy)
+        require("paired", y > 0 and norm((x, y)) == n)
+        rays[x, y] += 1
+    certify("paired", set(rays.values()), {2}, {1}, {4})
+    return set(rays)
+
+
 def new_orbits():
     # Enumerate reduced forms independently of the real-ray search.
+    fixed = (23, 47, 313)
     for m, factors, h, counts in [
+        (4, fixed, 192, (4, 4)), (4, fixed+(13, 37), 5248, (16, 0)),
+        (3, fixed+(17, 41), 5376, (16, 0)), (3, fixed, 256, (4, 4)),
         (4, (13, 37), 16, (2, 0)), (4, (13, 37, 73), 64, (4, 0)),
         (4, (13, 37, 73, 97), 1088, (8, 0)),
         (3, (73,), 4, (1, 1)), (3, (97,), 4, (1, 1)), (3, (193,), 8, (1, 1)),
@@ -618,6 +667,11 @@ def new_orbits():
         D = -m*n
         forms = ambiguous = 0
         for a in range(1, isqrt(-D//3)+1):
+            # For large discriminants discard a only when b^2 = D mod a
+            # is impossible already at a small prime divisor.
+            if 23 in factors and any(a % p == 0 and base.symbol(D, p) == -1
+                                     for p in (3, 5, 7, 11, 13, 17, 19)):
+                continue
             for b in range(1-a+(D-1+a)%2, a+1, 2):
                 c, rem = divmod(b*b-D, 4*a)
                 if rem or c < a or (a == c and b < 0):
@@ -632,13 +686,13 @@ def new_orbits():
         recompute("orbits", sum(counts), ambiguous//(2 if -1 in chars else 1), sum(counts)*2)
         actual = []
         for field, bound, norm in [(m-1, m-1, n), (6, 3, n if m == 4 else 3*n)]:
-            rays = 0
+            rays = set()
             for y in range(1, isqrt((norm-1)//(bound**2-field))+1):
                 x = isqrt(norm+field*y*y)
                 if x*x-field*y*y != norm:
                     continue
                 require("orbits", x > bound*y and gcd(x, y) == 1)
-                rays += 1
+                rays.add((x, y))
                 if m == 3:
                     u = (0, 2*y-x, 3*(x-y), y-x) if field == 2 else (0, -y, x, -y)
                     require("orbits", all(i % 2 for i in u[1:]))
@@ -646,9 +700,13 @@ def new_orbits():
                     recompute("orbits", (D, 0, 0, 0), base.mul(u, u, 3, -1), (-n, 0, 0, 0))
                     certify("orbits", ((D-1)//4, 0, 0, 0),
                             base.add(base.mul(w, w, 3, -1), base.scale(w, -1)), (D, 0, 0, 0))
-            actual.append(rays)
+            if 23 in factors:
+                inert = [r for r in factors if base.symbol(field, r) == -1]
+                predicted = set() if inert else paired_rays(field, factors, norm == 3*n)
+                recompute("paired", rays, predicted, rays | {(1, 0)})
+            actual.append(len(rays))
         recompute("orbits", counts, tuple(actual), counts[::-1] if not counts[1] else (0, 0))
-        if m == 4 or 97 in factors and 17 in factors:
+        if 23 not in factors and (m == 4 or 97 in factors and 17 in factors):
             for r in factors:
                 # At fixed 17-mod-24 primes the unramified extension is necessary here.
                 if r % 24 == 17:
@@ -660,6 +718,129 @@ def new_orbits():
                 if base.prime(p) and base.symbol(n, p) == 1 and base.symbol(D, p) == -1:
                     certify("transfer", m-1, p % m, 1)
     certify("orbits", (1, F(1, 2)), (3**2-2*2**2, F(2, 3+1)), (-1, F(1, 3)))
+
+
+def genus_norms():
+    exceptional = (23, 47, 17, 41)
+    # Least prime in this progression meeting these four simultaneous tests.
+    candidates = [q for q in range(25, 314, 24) if base.prime(q)
+                  and all(base.symbol(q, r) == -1 for r in exceptional)]
+    recompute("genus", candidates, [313], [97], [193])
+    for r, residue in zip(exceptional, (14, 31, 7, 26)):
+        squares = {x*x % r for x in range(r)}
+        recompute("genus", 313 % r, residue, (residue+1) % r)
+        certify("genus", 313 % r in squares, False, 1 in squares)
+        # In F_r[sqrt(313)] both axes together square onto the ground field.
+        recompute("genus", squares | {313*x % r for x in squares}, set(range(r)), squares)
+
+    for m, pair, witness in [(4, (), 787), (4, (13, 37), 5399), (3, (17, 41), 389)]:
+        factors = (23, 47, 313, 73, 97, *pair)
+        n = prod(factors)
+        ram = 2 if m == 4 else 3
+        unit = -1 if m == 4 else -3
+        signed = [r if r % 4 == 1 else -r for r in factors]
+        recompute("genus", prod(signed), n, -n)
+        require("genus", n % 24 == 1 and all(map(base.prime, factors)))
+        # Compute c_l directly on signed discriminants and by reciprocity.
+        chars = [1 if d % 8 in (1, 7) else -1 for d in signed] if ram == 2 else [
+            base.symbol(d, 3) for d in signed]
+        recompute("genus", chars, [base.symbol(ram, r) for r in factors],
+                  [-1, -1]+chars[2:])
+        certify("genus", [r for r, sign in zip(factors, chars) if sign < 0], list(pair), [23, 47])
+        radicals = {prod(d for d, on in zip(signed, bits) if on)*unit**extra
+                    for bits in product((0, 1), repeat=len(factors)) for extra in (0, 1)
+                    if prod(sign for sign, on in zip(chars, bits) if on) == 1}
+        real = {d for d in radicals if d > 0}
+        require("genus", {n, 313, 73, 97, -23*unit, -47*unit} <= real)
+        certify("genus", len(real), 2**(len(factors)-bool(pair)), len(radicals))
+        # Test the actual square classes, including the ramified 3 in T.
+        def square_class(d, p):
+            v = base.valuation(d, p)
+            a = d//p**v
+            return v % 2, a % 8 if p == 2 else base.symbol(a, p)
+
+        for p in (2, 3):
+            target = square_class(unit*n, p)
+            for r in (23, 47):
+                recompute("genus", square_class(-unit*r, p), target, square_class(unit*r, p))
+            if m == 3:
+                certify("genus", square_class(69, p), target, square_class(23, p))
+        for r in factors:
+            need = r in (23, 47) or (m == 3 and r in pair)
+            recompute("genus", base.symbol(unit, r), -1 if need else 1,
+                      1 if need else -1)
+            if need:
+                k = unit*pow(313, -1, r) % r
+                certify("genus", k in {x*x % r for x in range(r)}, True,
+                        base.symbol(unit, r) == 1)
+        # Synthetic local norm tests allowing common factors at all bad primes.
+        bad = (2, 3, *factors)
+        require("genus", base.prime(witness) and base.symbol(unit*n, witness) == -1)
+        for w in (-witness, -witness*(6*n)**2):
+            recompute("genus", [hilbert(unit*n, w, p) for p in bad], [1]*len(bad),
+                      [hilbert(unit*n, -w, p) for p in bad])
+            certify("genus", hilbert(unit*n, w, witness), -1, hilbert(unit*n, w*w, witness))
+        for p in range(5, 400):
+            if not base.prime(p) or p in factors or base.symbol(unit*n, p) != -1:
+                continue
+            if base.symbol(n, p) == 1:
+                certify("genus", p % m, m-1, 1)
+        require("genus", all(base.symbol(d, witness) == 1 for d in real))
+        recompute("genus", tuple(base.symbol(-r, witness) for r in (23, 47)), (-1, -1), (1, 1))
+    for j, side, v in [(F(-8, 17), 3, 3), (F(8), 6, 3), (F(-5, 4), 2, -2)]:
+        def order(p):
+            return base.valuation(j.numerator, p)-base.valuation(j.denominator, p)
+        interval = 6 if j > 0 else 3 if j > F(-16, 27) else 2
+        recompute("genus", (interval, order(2), order(3)), (side, v, 0), (side, v-1, 0))
+    # Q(sqrt(2)) tensor itself has two factors. The full norm of
+    # (2+sqrt(2)) - sqrt(2) equals Norm((2+sqrt(2))^2-2).
+    both = 2**2*(2**2-2*2**2)
+    recompute("tensor", both, 4**2-2*4**2, 4, -4, both**2)
+    for e, f, order in product(range(1, 5), range(1, 5), (-6, -2, 0, 2, 6)):
+        gauss = e*f*max(0, -F(order, e))
+        certify("tensor", gauss, f*max(0, -order), gauss+1)
+        require("tensor", gauss % 2 == 0)
+
+
+def clustered_jumps():
+    # Rational circle model with exact collisions, near collisions and wrap.
+    circle, gap = 100000, 10
+    dist = lambda x: min(x % circle, -x % circle)
+    sampled = (14000, 25100)
+    fixed = (500, 1700, 3100)
+    thresholds = (500, 501, 900)
+    labels = [(sign*t) % circle for t in thresholds for sign in (1, -1)]
+    for theta in fixed:
+        labels = [(x+sign*theta) % circle for x in labels for sign in (1, -1)]
+        require("cluster", any(v % 2 for v in Counter(labels).values()))
+    require("cluster", len(set(labels)) < len(labels) and min(labels) == 0)
+    shifts = {(x-y) % circle for x in labels for y in labels}
+    offsets = [sum(c*a for c, a in zip(signs, sampled)) for signs in product((-1, 1), repeat=2)]
+    separation = min(dist(x-y-t) for x, y in combinations(offsets, 2) for t in shifts)
+    certify("cluster", separation >= gap, True, min(dist(t) for t in shifts) >= gap)
+    require("cluster", min(dist(sum(c*a for c, a in zip(v, sampled)))
+                           for v in product((-4, -2, 0, 2, 4), repeat=2) if any(v)) >= 4*gap)
+    points = sorted((x+y) % circle for x in labels for y in offsets)
+    clusters = []
+    for x in points:
+        if not clusters or x-clusters[-1][-1] >= gap:
+            clusters.append([])
+        clusters[-1].append(x)
+    require("cluster", circle+points[0]-points[-1] >= gap)
+    require("cluster", any(len(c) > 1 and c[0] != c[-1] for c in clusters))
+    require("cluster", any(len(c) % 2 for c in clusters))
+    translations = [x+sum(c*a for c, a in zip(v, fixed)) for x in offsets
+                    for v in product((-1, 1), repeat=len(fixed))]
+    for side in (2, 3, 6):
+        def parity(x):
+            return sum((dist(x+y) < t if side == 3 else dist(x+y) > t)
+                       for y in translations for t in thresholds) % 2
+        for c in clusters:
+            left, right = c[0]-gap//2, c[-1]+gap//2
+            change = parity(left) ^ parity(right)
+            recompute("cluster", change, len(c) % 2, 1-len(c) % 2)
+            for x in (left, right):
+                certify("cluster", parity(x), parity(-x), 1-parity(x))
 
 
 def local_bounds():
@@ -810,14 +991,49 @@ def manuscript():
     claims = [
         (r"I_3=(-16/27,0),\qquad I_6=(0,\infty).",
          (r"I_3=(-16/27,0)", r"I_3=(-16/27,1)")),
-        row(r"I_3\cup I_6 & <3 & <2 & p\equiv3\bmod4\\",
-            (r"<3 & <2", r"\le3 & <2"), (r"& p\equiv3\bmod4", r"& p\equiv1\bmod4"),
+        site(r"Assume that $L$ has a real embedding. Choose any applicable row.",
+             r"Assume that $L$ is totally real."),
+        row(r"I_3\cup I_6 & p\equiv3\bmod4\\",
+            (r"I_3\cup I_6 &", r"I_3\cup I_6 & <3 & <2 &"),
+            (r"& p\equiv3\bmod4", r"& p\equiv1\bmod4"),
             (r"p\equiv3\bmod4\\", r"p\equiv3\bmod41\\")),
-        row(r"I_2 & >-2 & >-4 & p\equiv2\bmod3",
-            (r">-2 & >-4", r">-2 & \ge-4"), (r"& p\equiv2\bmod3", r"& p\equiv1\bmod3"),
-            (r"I_2 & >-2", r"%I_2 & >-2")),
-        row(r"{\rm T}& r_1r_2 n_1,\quad r_i\equiv17\bmod24\text{ prime}&-3N",
-            (r"r_i\equiv17\bmod24", r"r_i\equiv13\bmod24")),
+        row(r"I_2 & p\equiv2\bmod3",
+            (r"I_2 &", r"I_2 & >-2 & >-4 &"), (r"& p\equiv2\bmod3", r"& p\equiv1\bmod3"),
+            (r"I_2 & p", r"%I_2 & p")),
+        site(r"$B_*=23\cdot47\cdot313\,b_*$", r"$B_*=23\cdot47\,b_*$"),
+        site(r"{\rm P}&b_*=1&-4N", r"{\rm P}&b_*=1&-3N"),
+        site(r"{\rm R}&b_*=13\cdot37&-4N", r"{\rm R}&b_*=13\cdot41&-4N"),
+        site(r"{\rm T}&b_*=17\cdot41&-3N", r"{\rm T}&b_*=17\cdot41&-4N"),
+        site(r"$-23,-47\equiv1\bmod24$", r"$23,47\equiv1\bmod24$"),
+        site(r"of $2t,t,t$ in (P),(R),(T)", r"of $t,t,t$ in (P),(R),(T)"),
+        site(r"\frac{\log|\alpha/\alpha'|}{2\log\epsilon_{b'}}", r"\log(\alpha/\alpha')"),
+        site(r"$2+3\sqrt3,1+4\sqrt3$", r"$2+3\sqrt3,1+3\sqrt3$"),
+        site(r"$1+2\sqrt6,7+4\sqrt6$", r"$1+2\sqrt6,7+3\sqrt6$"),
+        site(r"two negative norm generators before folding", r"generators after folding"),
+        site(r"shifting the angle by $1/2$", r"shifting the angle by $1/4$"),
+        site(r"contains $K_v$. The extension $\HH/B_0$", r"contains $\Q_v$. The extension $\HH/K$"),
+        site(r"$\sqrt{23}$ in (P),(R) and $\sqrt{69}$ in (T)", r"$\sqrt{23}$ in all cases"),
+        site(r"to $-M$ is $-23/N$", r"to $-M$ is $23/N$"),
+        site(r"$r=17,41$ in (T) one has $(313/r)=-1$", r"$r=17,41$ in (T) one has $(313/r)=1$"),
+        site(r"$j_0=-8/17,8,-5/4$ in $I_3,I_6,I_2$", r"$j_0=-8/17,8,-5/8$ in $I_3,I_6,I_2$"),
+        site(r"$192,5248,5376$", r"$192,5248,5375$"),
+        site(r"$14,31,7,26$ in that order", r"$14,31,7,25$ in that order"),
+        site(r"$\sqrt\alpha=4Y/(3X)\in\HH$", r"$\sqrt\alpha\in B_0$"),
+        site(r"f_w\max(0,-\operatorname{ord}_w(\alpha))", r"f_w\max(0,-v_p(\alpha))"),
+        site(r"U=\Nm_{L\otimes_{\Q} B_0/\Q}(j_0-\alpha)", r"U=\Nm_{LB_0/\Q}(j_0-\alpha)"),
+        site(r"W_N=d_L^{h'}b^{[L:\Q]}U", r"W_N=d_L^{h'}U"),
+        site(r"Use the new (P),(R),(T) with arbitrary $j_0$", r"Assume $v_2(j_0)<3$"),
+        site(r"$(-23/p)=(-47/p)=-1$", r"$(-23/p)=(-47/p)=1$"),
+        site(r"$v_2(j_0)<3$ and $v_3(j_0)<2$", r"$v_2(j_0)\le3$ and $v_3(j_0)\le2$"),
+        (r"$23,47$, the determinant is still a unit since $p\nmid6N$.",
+         (r"\nmid6N", r"\mid6N")),
+        site(r"$O_L(2^{\omega(a)}(1+Y/\sqrt p))$", r"$O_L(1+Y/\sqrt p)$"),
+        site(r"norms $3B_*aq$ in (T)", r"norms $B_*aq$ in (T)"),
+        site(r"Chen \cite[Theorems 1.1 and 6.1]{ChenSh}", r"Chen \cite{Chen}"),
+        site(r"$F\ne\Q$ is totally real", r"$F=\Q$ is totally real"),
+        site(r"quaternion algebra splits at every finite place", r"quaternion algebra ramifies at six"),
+        site(r"under GRH" "\n" r"for Hecke $L$-functions", r"under Dirichlet GRH"),
+        site(r"Xue \cite[Theorems 1.1 and 1.3]{Xue}", r"Xue \cite{Chen}"),
         site(r"\left(1-\frac{2\sqrt r}{r+1}\right).", r"\left(1-\frac{3\sqrt r}{r+1}\right)."),
         site(r"$O(s^{A/2}\log^2(24ps^A))$", r"$O(s^{A/3}\log^2(24ps^A))$"),
         (r"\exp\left(c_0\frac{\log_2 x}{(\log_3 x)^2}\right).",
@@ -958,7 +1174,10 @@ def manuscript():
         site(r"$(d_p,5077)=1$", r"$(d_p,5077)=5077$"),
         site(r"$L(1,\chi)\gg(\log p)/\sqrt p$", r"$L(1,\chi)\gg\log p$"),
         site(r"$O(1/\log p_0)+o(1)$", r"$O(1)+o(1)$"),
-        site(r"more than $|E_*|$ disjoint", r"zero disjoint"),
+        site(r"$\tau_{\theta_r}+\tau_{-\theta_r}$", r"$\tau_{\theta_r}+\tau_{\theta_r}$"),
+        site(r"all differences $\mathcal D-\mathcal D$, including zero", r"only nonzero thresholds"),
+        site(r"at all successive gaps at least $\xi/4$", r"at all successive gaps at least $\xi/2$"),
+        site(r"for nonzero vectors, including the zero shift", r"excluding the zero shift"),
         site(r"In $F_2$ always take a totally positive generator", r"In $F_2$ use any generator"),
         (r"$(\log_3 x)^2$ by $\log_3 x$ under Dirichlet GRH.",
          (r"(\log_3 x)^2", r"(\log_3 x)^3")),
@@ -1037,7 +1256,7 @@ def main():
         bucket.clear()
     required = ("geometry forms polynomial example ramified single fields coordinates sieve reciprocity "
                 "parameters angles source order norm pair witness contact parity odd_plane family_t_plane "
-                "orbits transfer local effective grh zf patterns").split()
+                "genus tensor paired cluster orbits transfer local effective grh zf patterns").split()
     check_polys(POLYS)
     polynomial_mutations()
     geometry()
@@ -1050,6 +1269,8 @@ def main():
     jumps()
     new_contacts()
     new_orbits()
+    genus_norms()
+    clustered_jumps()
     local_bounds()
     simultaneous()
     manuscript()
