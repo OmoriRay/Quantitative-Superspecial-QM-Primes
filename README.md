@@ -4,7 +4,7 @@ Preprint v3.0.0, December 31, 2026.
 
 **Sole responsible author** omoriray
 
-Independent AI review of v3.0.0 is pending.
+Independent AI review of v3.0.0 is complete. This is not formal peer review.
 
 [Paper](paper/main.pdf) | [Source](paper/main.tex) | [Submission PDF](paper/tlms-submission.pdf) | [Repository](https://github.com/OmoriRay/Quantitative-Superspecial-QM-Primes)
 
@@ -102,7 +102,9 @@ arbitrary S in this range. With `sum_{p in S} log p <= s log s`,
   for the sign conditions. The pool exponents and global c are sufficient
   bounds, with no claim of optimality.
 - **Restrictions.** An empty angular sum forces every prescribed shift
-  to be at least `exp(-s/16)/4` from zero. Splitting for a discriminant
+  to be at least `exp(-s/16)/4` from zero. When testing only nonzero sampled
+  coefficient vectors, arbitrary shifts including zero are allowed.
+  Splitting for a discriminant
   involving the moving q would require additional sector estimates.
 - **Growth.** Up to `s^3` such shifts and linearly many controls are
   allowed. For k proportional to s the whole list has optimal log

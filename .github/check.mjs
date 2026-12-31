@@ -82,7 +82,7 @@ function metadata() {
   assert.deepEqual(md.match(/^(?:# |Preprint v|\*\*Sole responsible author\*\*).+$/gm),
     ['# ' + title, release, '**Sole responsible author** ' + author]);
   assert(md.includes(url) && md.includes('OpenAI Codex'));
-  assert(md.includes('Independent AI review of v' + version + ' is pending.'));
+  assert(md.includes('Independent AI review of v' + version + ' is complete. This is not formal peer review.'));
   assert(md.includes('no valuation conditions on j above two or three.'));
   assert.deepEqual(md.match(/^\| .+ \|$/gm), [
     '| Some real conjugate of j | Primes |', '| --- | --- |',
