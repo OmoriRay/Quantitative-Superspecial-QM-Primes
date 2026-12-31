@@ -42,14 +42,64 @@ For discriminant -3N the selected norm is 3N. The paper includes
 geometric equality cases, a triple contact, and counterexamples for
 even and ramified valuations.
 
-**Conditional corollary.** Dirichlet GRH improves Theorem A to
-`exp(c log_2(x)/log_3(x))` with the same local and prime conditions.
+## Conditional transfer and auxiliary splitting
+
+**Independent review of this extension is pending.** Theorems A-C
+remain unconditional. Assume **(ZF)**, that every primitive
+nonprincipal quadratic Dirichlet L-function is nonzero for
+`Re z > 31/32`, at every height and conductor. This suffices to
+improve Theorem A to `exp(c log_2(x)/log_3(x))` with the same
+local conditions, prime restrictions and improved lower cutoff.
+Dirichlet GRH implies (ZF).
+
+[Cureton and Thorner, v2, Corollary 1.2](https://hexagonmath.org/pdf/2610.00200v2#page=3)
+states a stronger result. [Tang, Remark 1.3](https://hexagonmath.org/pdf/2611.00135v3#page=2)
+reports gaps in the written proof and a
+[separate revision](https://github.com/tqyqiqi1509/cureton-thorner-v2-review).
+We take the needed specialization as a hypothesis. We have not
+independently verified that proof, the revision or a formalization.
+
+Under (ZF), fix `0 < delta <= 10^-5` and `A > 64`. For large s, take
+up to `exp(delta s)` target primes and `k <= delta s` control primes
+in S, all in `[5, exp(s)]`. The sets may overlap. One list of at most
+`ceil(10(delta s + log s)) + k` primes 1 mod 24 in `[s^A, 2s^A]`
+outside S realizes **every prescribed vector** of signs `(a/p)`
+on S by a nonempty squarefree subproduct a. Each choice retains a
+nonresidue factor at every target and the angular separation needed
+for Theorem A. For fixed nonzero C coprime to S we can thus split
+all of S in `Q(sqrt(Ca))`. This includes control of every prime
+from 5 through `delta s log s / 2`.
+
+The smooth explicit formula costs `O_g(R^(31/32) log(2f))` at
+`R = s^A` for primitive conductor f. The single logarithm allows
+arbitrary S in this range. With `sum_{p in S} log p <= s log s`,
+`A > 32` suffices.
+
+### Sharpness and scope
+
+- **Equality.** Each spanning basis gives a unique subset per sign
+  vector after the hit block is fixed. An individual negative factor
+  can coexist with a positive product symbol.
+- **Constants.** A common list needs at least k+1 primes since the
+  empty product is excluded. The four-control example attains five
+  for the sign conditions. The pool exponents and global c are sufficient
+  bounds, with no claim of optimality.
+- **Restrictions.** An empty angular sum forces every prescribed shift
+  to be at least `exp(-s/16)/4` from zero. Splitting for a discriminant
+  involving the moving q would require additional sector estimates.
+- **Growth.** Up to `s^3` such shifts and linearly many controls are
+  allowed. For k proportional to s the whole list has optimal log
+  product order `s log s` in this pool. This does not establish the
+  minimum cost for one pattern.
+- **Coverage.** The transfer recovers the GRH corollary. Theorem B
+  retains its single-prime witness restriction and Theorem C its
+  independent local content.
 
 The proof uses real quadratic fields of discriminants 8, 12 and 24.
 No numerical onset is supplied. The paper distinguishes the qualitative
 work of Baba and Granath, Chen and Xue and the author's independent
 [fixed-field conductor work](https://github.com/OmoriRay/Quantitative-Quaternionic-CM-Reductions).
-No unpublished manuscript is used as a premise.
+The unconditional results use no unpublished manuscript as a premise.
 
 ## Reproduction
 
@@ -79,15 +129,20 @@ and reject altered inputs. The separate Family T check at p = 167,
 m = 6 verifies an algebraic plane witness for B_* = 17*41*97 and
 q = 337, 409, including maximal-order membership of both half-integral
 generators. It does not establish geometric contact.
+The simultaneous example checks all 15 nonzero dual tests and
+all 16 patterns at 5, 7, 11 and 13, including loss of a basis prime.
+For `C = 17*41*97` it verifies that `a = 1657*1033` splits all four
+primes in `Q(sqrt(Ca))` while 1657 is a nonresidue at each.
+The new checks also test the strict exponent and sampling margins.
 The checks also enumerate real rays and reduced
 forms, test local identities and check the four polynomials tabulated in
 [Baba and Granath, Section 3](https://archive.mpim-bonn.mpg.de/id/eprint/2687/1/preprint_2006_45.pdf#page=6). The four counts are
 
 ```text
-independent_recomputations=19196
-algebraic_identities=132322
-input_mutations=74045
-source_bindings=98
+independent_recomputations=19217
+algebraic_identities=132330
+input_mutations=74079
+source_bindings=123
 ```
 
 Recomputations compare calculated values with reference values or a

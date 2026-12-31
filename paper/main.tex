@@ -52,12 +52,13 @@ $\exp(c\log\log x/(\log\log\log x)^2)$ for the number of rational
 primes of good superspecial reduction up to $x$. We obtain a
 degree-one moduli place, allow arbitrary finite exclusions and force
 $p\equiv3\bmod4$ or $p\equiv2\bmod3$ according to the real interval.
-Fixed split factors isolate one edge of the real triangle. Genus
-characters exclude small primes while a moving prime in a shrinking
-arc determines the sign. Odd inert contact gives a common binary
+Genus characters exclude small primes. A prime in a shrinking
+arc controls the sign. Odd inert contact gives a common binary
 lattice with an exact collision formula and sharp geometric examples.
-We also give an effective count using only the single-prime
-discriminants of Baba and Granath.
+We count single-prime witnesses of Baba and Granath effectively.
+A fixed zero-free half-plane for primitive nonprincipal quadratic
+Dirichlet $L$-functions would save one iterated logarithm and
+permit simultaneous auxiliary splitting.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -155,6 +156,10 @@ Section~\ref{ram} for equality and failures of weaker hypotheses.
 
 Theorems A--C are unconditional. Corollary~\ref{grh} replaces
 $(\log_3 x)^2$ by $\log_3 x$ under Dirichlet GRH.
+In fact Corollary~\ref{transfer} needs only the zero-free half-plane
+$\Re z>31/32$ for primitive nonprincipal quadratic Dirichlet characters.
+Proposition~\ref{patterns} permits a growing set of prescribed
+quadratic signs on the auxiliary product.
 
 \subsection{Methodology and AI Assistance Disclosure}
 % BEGIN_DISCLOSURE
@@ -1498,9 +1503,10 @@ works, with the original cost constants.
 
 \begin{proposition}\label{odd}
 Choose a row of Theorem~\ref{main} satisfying its real condition.
-For a fixed squarefree factor $B_*$ specified below, and
-$a$ chosen as in Lemma~\ref{choose} with appropriate fixed shifts,
-there is an open arc of length $\xi/8$ such that $W_{B_*aq}<0$
+Fix $B_*$ and the shifts as below. Let $a>1$ be squarefree,
+coprime to $B_*$, supported on primes $1\bmod24$ and satisfying
+\eqref{sep} and \eqref{shift} in the chosen field. Then there
+is an open arc of length $\xi/8$ such that $W_{B_*aq}<0$
 whenever $q\nmid B_*a$ is prime, $q\equiv1\bmod24$ and one of its
 prime ideals in the chosen field has angle in that arc.
 \end{proposition}
@@ -1805,41 +1811,237 @@ $c_0=\delta\kappa/6$ for large $x$. Finally
 $u/(\log u)^3\to\infty$ proves the fixed-power assertion.
 \end{proof}
 
-\begin{corollary}[Conditional on Dirichlet GRH]\label{grh}
-Under the hypotheses of Theorem~\ref{main}, assuming GRH for
-Dirichlet $L$-functions, the same conclusion including the lower
-cutoff holds with the right side of \eqref{lower} replaced by
+\subsection{A fixed zero-free half-plane and simultaneous splitting}
+We use the following explicit hypothesis only in this subsection.
+\begin{quote}
+\textbf{(ZF)} For every primitive nonprincipal quadratic Dirichlet
+character $\chi$, $L(z,\chi)\ne0$ for $\Re z>31/32$.
+\end{quote}
+The condition includes real zeros and has no height or conductor
+cutoff. The version for all primitive nonprincipal Dirichlet
+characters would suffice. Cureton and Thorner \cite[Corollary 1.2]{CT}
+state a stronger result for finite-order Hecke characters.
+We use only the indicated specialization over $\Q$ as a hypothesis.
+For reports of gaps in the written proof and a separate revision see
+\href{https://hexagonmath.org/pdf/2611.00135v3\#page=2}{Tang,
+Remark 1.3}. We make no assertion about the resolution of these issues.
+
+\begin{lemma}\label{signpool}
+Assume (ZF). Write $R=s^A$, using $A$ locally for a fixed
+exponent greater than $64$. In the single pool $[s^A,2s^A]$
+of primes $r\equiv1\bmod24$, each sign of the Jacobi symbol $(r/d)$
+has proportion $1/2+o(1)$ uniformly for squarefree $d>1$ with
+$(d,6)=1$ and $\log d\le s^2$. For $\log d\le s\log s$ it suffices
+that $A>32$.
+\end{lemma}
+\begin{proof}
+Every character modulo $24$ has square principal. By the Chinese
+remainder theorem, each of the eight twists $\psi(\cdot)(\cdot/d)$
+is nonprincipal, being nontrivial on the component of any prime
+dividing $d$. It is induced by a primitive quadratic $\chi$ of
+conductor $f\mid24d$. Reflection and (ZF) put all nontrivial zeros
+$\rho=\beta+i\gamma$ in $1/32\le\beta\le31/32$.
+
+Fix $g\in C_c^\infty((1,2))$ with Mellin transform
+$G(z)=\int_0^\infty g(u)u^{z-1}\,du$. We claim uniformly that
+\begin{align}
+ \sum_n\Lambda(n)\chi(n)g(n/R)
+ &=-\sum_\rho R^\rho G(\rho)+O_g(R^{1/64}\log(2f))\notag\\
+ &\ll_g R^{31/32}\log(2f).\label{smoothzf}
+\end{align}
+Here $\Lambda$ is the von Mangoldt function. For clarity, the
+standard completed Dirichlet function estimates \cite{Dav,IK} give,
+for $1/64\le\sigma\le2$ and $H=f(3+|t|)$,
+\[
+ \#\{\rho:|\gamma-t|\le1\}\ll\log H,\qquad
+ \frac{L'}{L}(\sigma+it,\chi)
+ =\sum_{|\gamma-t|\le1}\frac1{\sigma+it-\rho}+O(\log H)
+\]
+away from the poles of the derivative quotient, counting multiplicities.
+Indeed the real part of the completed logarithmic derivative at
+$2+it$ is $\sum_\rho\Re(2+it-\rho)^{-1}$ by the Hadamard product
+and functional equation. It is $O(\log H)$ by Stirling's formula
+and absolute convergence, and each nearby zero contributes $\gg1$.
+Subtract the product formula there from that at $\sigma+it$.
+The distant terms cost $O(\sum_\rho(1+|\gamma-t|^2)^{-1})=O(\log H)$,
+and the gamma terms satisfy the same bound.
+
+Shift the Mellin integral of $-(L'/L)(z,\chi)R^zG(z)$ from $2$ to
+$1/64$. The new line has logarithmic derivative $O(\log H)$ by
+reflection. At absolute heights in $[T,T+1]$ chosen on each side
+at distance $\gg1/\log(f(3+T))$ from nearby ordinates the horizontal
+bound is $O(\log^2(f(3+T)))$ by the unit counts. Repeated integration
+by parts gives $G(\sigma+it)\ll_g(1+|t|)^{-3}$ throughout, so the
+horizontal integrals vanish and $\sum_\rho|G(\rho)|\ll_g\log(2f)$.
+No trivial zero is crossed. This proves \eqref{smoothzf}.
+
+Removing prime powers costs $O_g(\sqrt R\log^2 R)$ and returning to
+the induced character costs at most $O_g(\log(24d))$ on primes.
+Thus orthogonality gives a smoothed signed prime sum with weight
+$\log r$ of size $o(R)$, since $R^{-1/32}\log(24d)=o(1)$ in both
+ranges. Zero symbols have total log weight at most $\log d$.
+By the fixed progression prime number theorem each sign therefore
+has weighted sum $R G(1)/16+o_g(R)$. Take $0\le g\le1$ equal to
+one except near the endpoints, with $G(1)$ arbitrarily close to one.
+The two lower bounds and total weight $\sim R/8$ squeeze both
+unsmoothed proportions uniformly. Finally $\log r\sim\log R$.
+\end{proof}
+
+\begin{proposition}\label{patterns}
+Assume (ZF). Fix $0<\delta\le10^{-5}$ and $A>64$. For sufficiently
+large $s$ let $\PP,S$ be sets of primes in $[5,e^s]$ with
+$|\PP|\le e^{\delta s}$ and $k=|S|\le\delta s$, possibly overlapping.
+Put $m=\lceil10(\delta s+\log s)\rceil$. In any one field of
+Section~\ref{sample}, a common list of at most $m+k$ distinct pool
+primes outside $S$ and any fixed finite exclusion realizes
+\emph{every} vector $(\eta_p)_{p\in S}\in\{\pm1\}^S$ by a subproduct
+$a>1$ satisfying
+\begin{equation}\label{prescribe}
+ (a/p)=\eta_p\quad(p\in S),\qquad
+ \forall p\in\PP\ \exists r\mid a:\ (r/p)=-1 .
+\end{equation}
+Each such choice can satisfy \eqref{sep} and \eqref{shift} for
+the same prescribed set of at most $s^3$ shifts of distance at least
+$\xi/4$ from zero, where $\xi=e^{-s/16}$. In particular
+\[
+ \omega(a)\le m+k\le2m,\qquad \log a\le2m\log(2R).
+\]
+If $\sum_{p\in S}\log p\le s\log s$, the same holds for $A>32$.
+\end{proposition}
+\begin{proof}
+After deletion there remain $N_0\sim R/(8\log R)$ primes. The
+deletions change proportions by $o(1)$. In one run take two
+independent blocks of $m$ uniform draws with replacement. Require
+a negative hit in block one for each target and require the sign
+columns in block two to span $\F_2^k$, coding $-1$ by one. Each
+nonzero linear functional on the columns tests the Jacobi symbol
+for a nonempty subset product $d$ of $S$. Here $\log d\le ks\le s^2$,
+and a single target uses $\log p\le s$. By Lemma~\ref{signpool}
+the failure probability is at most
+\[
+ (e^{\delta s}+2^k)(4/5)^m\le2e^{-\delta s}s^{-2}.
+\]
+Keep block one and a basis from block two. Translating by the sum
+of block one permutes all patterns, so retaining a suitable subset
+of that basis gives each prescribed vector. For $k=0$ retain just
+block one.
+
+To justify distinctness and separation simultaneously take
+$J=\lceil s^3\rceil+2$ independent runs. The preceding failure
+bound times $J$ tends to zero for fixed $\delta>0$. Any repetition
+costs $O(J^2m^2/N_0)=o(1)$ in probability. Conditional only on no
+repetition, consider all $4m$ positions of any two runs, before
+choosing bases or patterns. For a nonzero table of coefficients
+$0,\pm2,\pm4$ with support size $j$, the deterministic bound in
+Lemma~\ref{choose} gives distance $\gg(2R)^{-2j}$ from zero.
+Indeed the normalized generator has norm at most $(2R)^{4j}$ and
+distinct conjugates by ideal factorization. Put
+$h=\lfloor s/(512\log(2R))\rfloor$. For $j<4h$ the bound is
+$\gg e^{-s/64}>\xi$ eventually. Otherwise leave unexposed $h$
+positions with the same nonzero coefficient, chosen from the table.
+Two different unordered completions within $\xi$ would on subtraction
+give a nonzero table of support at most $2h$ within $2\xi$, impossible
+by the same bound. The unordered set is conditionally uniform, so
+the probability of any failure is at most
+\[
+ J^2 5^{4m}\bigg/\binom{N_0-4m}{h}=o(1).
+\]
+Indeed the log denominator is at least
+$h\log((N_0-4m)/h)=((A-1)/(512A)+o(1))s>s/600$,
+whereas $40\delta\log5<1/600$.
+
+Consequently \eqref{sep} holds on every pair of full runs.
+The empty sum meets \eqref{shift} by assumption, a necessary
+restriction even for one shift. By disjointness and subtraction
+each shift spoils at most one full run as in Lemma~\ref{choose}.
+All subproducts of a surviving run inherit both separations.
+\end{proof}
+
+For example $S$ may consist of all primes from $5$ through
+$\delta s\log s/2$ by the prime number theorem. Given any fixed
+nonzero integer $C$ prime to $S$, take $\eta_p=(C/p)$ to get
+$(Ca/p)=1$ throughout $S$, so all these primes split in
+$\Q(\sqrt{Ca})$ for large $s$. Even at an overlapping target this
+product condition permits, and the construction supplies, a negative
+individual factor. A list of $n$ primes has at most $2^n-1$ nonempty
+subproducts, so realizing all patterns requires $n\ge k+1$.
+This is sharp for the sign conditions alone. For example with
+$\PP=S=\{5,7,11,13\}$ take $1657$ for the hits and
+$937,1009,1033,1153$ for the basis, all in $[900,1800]$.
+The first column is all ones and the remaining columns in order
+are $1110,0011,1011,1100$, of rank four. For $C=17\cdot41\cdot97$
+the subproduct $a=1657\cdot1033$ gives $(Ca/p)=1$ at all four
+primes. In general for $k\asymp s$
+the log product of the whole list in the prescribed pool has
+optimal order $s\log s$ by counting. This gives no lower bound
+of that order for one prescribed pattern or for the global count.
+
+\begin{corollary}[Conditional on (ZF)]\label{transfer}
+Under the hypotheses of Theorem~\ref{main} and (ZF), the same
+conclusion including the lower cutoff holds with the right side
+of \eqref{lower} replaced by
 \[
  \exp\left(c\frac{\log_2 x}{\log_3 x}\right)
 \]
-for an effective absolute $c>0$.
+for an effective absolute $c>0$. In the proof one may prescribe
+any of the simultaneous auxiliary patterns of Proposition~\ref{patterns}
+at the scale below.
 \end{corollary}
 \begin{proof}
-Use a single pool $[s^A,2s^A]$ with $A$ sufficiently large and
-$r\equiv1\bmod24$. For $5\le p\le e^s$ the eight twists of
-$(\cdot/p)$ by characters modulo $24$ are nonprincipal by CRT.
-The GRH explicit formula \cite{Dav,IK} bounds each prime sum
-weighted by $\log r$ by $O(s^{A/2}\log^2(24ps^A))$ uniformly.
-Indeed truncate at height $s^A$ at half-integer endpoints,
-sum $1/|\rho|$ using the unit-height count, and discard prime
-powers and imprimitive Euler factors. This is $o(s^A)$ for $A>4$.
-The fixed progression theorem and partial summation therefore give
-a nonresidue proportion exceeding $1/5$ uniformly, allowing one
-zero symbol. Take $\lceil10(\delta s+\log s)\rceil$ independent
-draws. The first union bound of Lemma~\ref{choose} now finishes
-exclusion and $\log a\ll s\log s$. Its separation proof applies
-verbatim with $u=A\log s$ throughout, taking $A\ge A_0$ and
-$\delta$ small as there. Disjointness follows from
-$O(s^2\log s/s^A)=o(1)$. Fixed shifts and factors cost the same
-as before.
-
-Set $s=\kappa V_0/\log V_0$. Choose $\kappa>0$ so small that
-$B_*a\le Y^{1/100}$ eventually and $\kappa/16<c_8$.
+Fix for instance $A=65$ and $\delta=10^{-5}$. With $Y,V_0$ as
+above put $s=\kappa V_0/\log V_0$ and choose an absolute $\kappa>0$
+with $20A\delta\kappa<1/100$ and $\kappa/16<c_8$.
 Then $e^{-s/16}/8$ still exceeds the minimum arc width.
-All other comparisons above use only $\log V_0=o(s)$ and
-$s=o(V_0)$, giving $c=\delta\kappa/2$. Thus the extra logarithm
-in the unconditional denominator comes from summing the costs
-of the sampling scales.
+Use the same contradiction assumption and target set $\PP$ as
+in the proof of Theorem~\ref{main}, now with this $s$.
+Choose $B_*$ and the fixed shifts as in Proposition~\ref{odd}.
+In (T) retain $r_0$ in $B_*$ independently of the pattern.
+$97$ works for $17,41$ since both symbols are $-1$, subject as
+before to the fixed threshold test. Exclude the factors of $B_*$
+from the pool. The fixed nonzero shifts meet the distance condition
+eventually. Proposition~\ref{patterns} supplies the required hits
+and both angular bounds, the only sampling properties used to
+isolate the negative arc. Moreover
+\[
+ \log(B_*a)\le(20A\delta\kappa+o(1))V_0,\qquad
+ \log(2^{\omega(B_*a)})\le(20\delta\log2+o(1))s<s/8 .
+\]
+Thus $B_*a\le Y^{1/100}$ and Proposition~\ref{arc} again gives
+$\gg e^{-s/16}Y/V_0$ distinct primes $q$, with the same height
+bound. Proposition~\ref{detectP} uses the individual hits, forcing
+the assigned primes above $e^s$. For one fixed pattern and product,
+Lemma~\ref{degreeone} and Proposition~\ref{capacity} apply with
+common factor $B_*a$, using norms $3B_*aq$ in (T). Since
+$\Delta_p\gg p$, the ratio of the collision bound to the supply
+is at most a constant depending on $L$ times
+\[
+ V_0 e^{(\delta/2+1/8+1/16)s}(Y^{-1}+e^{-s/2})=o(1)
+\]
+by $\log V_0=o(s)$ and $s=o(V_0)$. This proves the claim with
+$c=\delta\kappa/2$. No summation over patterns is used. Splitting
+for a discriminant involving the moving $q$ would require compatible
+sector counts with additional congruences, which we do not assert.
+\end{proof}
+
+\begin{corollary}[Conditional on Dirichlet GRH]\label{grh}
+The conclusion of Corollary~\ref{transfer} holds under Dirichlet GRH.
+\end{corollary}
+\begin{proof}
+Dirichlet GRH implies (ZF). For comparison, the original uniform
+bound $O(s^{A/2}\log^2(24ps^A))$ for the sharp prime sum weighted
+by $\log r$ for each twist with $d=p$ also follows directly.
+In the contour argument of Lemma~\ref{signpool} take a smooth
+cutoff inside $(1,2)$ equal to one off endpoint strips of width
+$R^{-1/2}$, using a fixed rescaled transition at each end. Its
+first two derivatives have $L^1$ norms $O(1),O(\sqrt R)$, so
+$G(\sigma+it)\ll\min(u^{-1},\sqrt R\,u^{-2})$ for $u=1+|t|$.
+Summing the unit counts below and above $\sqrt R$ costs
+$O(\log^2(24pR))$ for the absolute transforms, also for the
+integral on the new line with the logarithmic derivative.
+Now $\beta=1/2$, the endpoint strips cost $O(\sqrt R\log R)$
+trivially, and prime powers and omitted factors fit the bound.
+Thus $A>4$ suffices for the original single-target estimate
+to be $o(R)$ uniformly up to $p=e^s$.
 \end{proof}
 
 \subsection{Effectivity and limits}
@@ -1959,6 +2161,10 @@ binary quadratic forms are prime, \emph{Proc. London Math. Soc.}
 (3) \textbf{61} (1990), 433--456.
 \bibitem{Cox} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$},
 second edition, Wiley, 2013.
+\bibitem{CT} D. Cureton and J. Thorner,
+A quasi-Riemann hypothesis for Dedekind zeta functions,
+\href{https://hexagonmath.org/pdf/2610.00200v2}{Hexagon 2610.00200v2},
+14 October 2026.
 \bibitem{Dav} H. Davenport, \emph{Multiplicative Number Theory},
 third edition, revised by H. L. Montgomery, Springer, 2000.
 \bibitem{Deuring} M. Deuring, Die Typen der Multiplikatorenringe

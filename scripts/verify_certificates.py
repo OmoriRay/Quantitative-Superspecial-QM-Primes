@@ -726,6 +726,59 @@ def local_bounds():
         require("grh", 8**s*4**(10*s) < 5**(10*s))
 
 
+def simultaneous():
+    # A minimal common list for the sign conditions, including overlapping targets.
+    group = "patterns"
+    controls = (5, 7, 11, 13)
+    hit, basis = 1657, (937, 1009, 1033, 1153)
+    pool = (hit, *basis)
+    require(group, all(base.prime(r) and 900 <= r <= 1800 and r % 24 == 1 for r in pool))
+    require(group, len(set(pool)) == len(controls)+1)
+    columns = ("1111", "1110", "0011", "1011", "1100")
+    for r, bits in zip(pool, columns, strict=True):
+        signs = tuple(base.symbol(r, p) for p in controls)
+        recompute(group, signs, tuple((-1)**int(b) for b in bits), (-signs[0], *signs[1:]))
+    for k in range(1, len(controls)+1):
+        for subset in combinations(controls, k):
+            dual = tuple(jacobi(r, prod(subset)) for r in basis)
+            recompute(group, dual, tuple(prod(base.symbol(r, p) for p in subset) for r in basis),
+                      (1,)*len(basis))
+
+    def patterns(block):
+        return {tuple(jacobi(hit*prod(part), p) for p in controls)
+                for j in range(len(block)+1) for part in combinations(block, j)}
+
+    certify(group, patterns(basis), set(product((-1, 1), repeat=len(controls))),
+            *(patterns(basis[:i]+basis[i+1:]) for i in range(len(basis))))
+    def split_signs(a):
+        return tuple(base.symbol(17*41*97*a, p) for p in controls)
+
+    recompute(group, split_signs(hit*1033), (1,)*4, split_signs(hit), split_signs(1033))
+    # Include the empty sum when testing the threshold, also across zero.
+    xi = F(1, 64)
+    def separated(t):
+        return all(min((t-z) % 1, (z-t) % 1) >= xi/4
+                   for z in (F(b, 11) for b in (-2, 0, 2)))
+
+    certify(group, separated(xi/4), True, separated(1-xi/8), separated(0))
+
+    # Strict exponent margins, using log(5)<2 and log(2)<1.
+    for degree in (1, 2):
+        threshold = 32*degree
+        certify("zf", F(threshold+1, 32) > degree, True, F(threshold, 32) > degree)
+
+    def margins(A=65, delta=F(1, 10**5), divisor=512, kappa=F(1, 2)):
+        return (A > 8 and F(8, divisor) < F(1, 16)
+                and F(A-1, divisor*A) > F(1, 600) > 80*delta
+                and 20*A*delta*kappa < F(1, 100) and 20*delta < F(1, 8)
+                and delta/2 + F(1, 8) + F(1, 16) < F(1, 2))
+
+    # This tests the height budget independently of the unknown sector constant.
+    certify("zf", margins(), True, margins(divisor=128), margins(divisor=600),
+            margins(delta=F(1, 10000)), margins(kappa=1))
+    require("zf", margins(A=32))
+
+
 def manuscript():
     # Bind delicate statements to the text. Test damaged versions in memory only.
     tex = (Path(__file__).resolve().parents[1]/"paper"/"main.tex").read_text("ascii")
@@ -904,6 +957,36 @@ def manuscript():
         site(r"\exp\left(c\frac{\log_2 x}{\log_3 x}\right)", r"\exp(c\log_2 x)"),
         site(r"single pool $[s^A,2s^A]$", r"single pool $[s,2s]$"),
         site(r"$\kappa/16<c_8$", r"$\kappa/16>c_8$"),
+        site(r"\begin{corollary}[Conditional on (ZF)]\label{transfer}", r"\begin{corollary}"),
+        site(r"Under the hypotheses of Theorem~\ref{main} and (ZF), the same",
+             r"Under the hypotheses of Theorem~\ref{main}, the same"),
+        site(r"coprime to $B_*$, supported on primes $1\bmod24$ and satisfying",
+             r"supported on arbitrary primes and satisfying"),
+        site(r"\textbf{(ZF)} For every primitive nonprincipal quadratic Dirichlet",
+             r"\textbf{(ZF)} For some primitive quadratic Dirichlet"),
+        site(r"$L(z,\chi)\ne0$ for $\Re z>31/32$.", r"$L(z,\chi)\ne0$ for $\Re z>1$."),
+        site(r"$1/32\le\beta\le31/32$", r"$0\le\beta\le31/32$"),
+        site(r"\ll_g R^{31/32}\log(2f).\label{smoothzf}", r"\ll_g R^{1/2}\log(2f)."),
+        site(r"$R^{-1/32}\log(24d)=o(1)$", r"$R^{-1/32}\log^2(24d)=o(1)$"),
+        site(r"Assume (ZF). Fix $0<\delta\le10^{-5}$ and $A>64$.", r"Fix $A>32$."),
+        site(r"If $\sum_{p\in S}\log p\le s\log s$, the same holds for $A>32$.",
+             r"The same holds for $A=32$."),
+        site(r"$|\PP|\le e^{\delta s}$ and $k=|S|\le\delta s$", r"$k\le s^2$"),
+        site(r"$m=\lceil10(\delta s+\log s)\rceil$", r"$m=\lceil\log s\rceil$"),
+        site(r"(a/p)=\eta_p\quad(p\in S)", r"(aq/p)=\eta_p\quad(p\in S)"),
+        (r"$\xi/4$ from zero, where $\xi=e^{-s/16}$. In particular",
+         (r"\xi/4$ from zero", r"0$ from zero"), (r"\xi=e^{-s/16}", r"\xi=e^{-s/8}")),
+        site(r"\omega(a)\le m+k\le2m,\qquad \log a\le2m\log(2R).", r"\omega(a)\le m."),
+        site(r"(e^{\delta s}+2^k)(4/5)^m", r"(e^{\delta s}+k)(4/5)^m"),
+        site(r"$h=\lfloor s/(512\log(2R))\rfloor$", r"$h=s$"),
+        site(r"J^2 5^{4m}\bigg/\binom{N_0-4m}{h}", r"J^2 5^{4m}/N_0"),
+        site(r"$n\ge k+1$", r"$n\ge k+2$"),
+        site(r"$\PP=S=\{5,7,11,13\}$ take $1657$", r"$\PP=S=\{5,7,11,13\}$ take $1663$"),
+        site(r"$937,1009,1033,1153$ for the basis", r"$937,1009,1033,1033$ for the basis"),
+        site(r"$1110,0011,1011,1100$", r"$1110,0011,1011,1110$"),
+        site(r"$a=1657\cdot1033$ gives $(Ca/p)=1$", r"$a=1657$ gives $(Ca/p)=1$"),
+        site(r"$20A\delta\kappa<1/100$", r"$20A\delta\kappa<1/10$"),
+        site(r"$c=\delta\kappa/2$. No summation", r"$c=\delta\kappa$. No summation"),
     ]
     counts = {context: 1 for context, *_ in claims}
     assert len(counts) == len(claims), "Duplicate manuscript binding"
@@ -942,7 +1025,8 @@ def main():
     for bucket in buckets:
         bucket.clear()
     required = ("geometry forms polynomial example ramified single fields coordinates sieve reciprocity "
-                "parameters angles source order norm pair witness contact parity odd_plane family_t_plane orbits transfer local effective grh").split()
+                "parameters angles source order norm pair witness contact parity odd_plane family_t_plane "
+                "orbits transfer local effective grh zf patterns").split()
     check_polys(POLYS)
     polynomial_mutations()
     geometry()
@@ -956,6 +1040,7 @@ def main():
     new_contacts()
     new_orbits()
     local_bounds()
+    simultaneous()
     manuscript()
     lattices()
     family_t_plane()
