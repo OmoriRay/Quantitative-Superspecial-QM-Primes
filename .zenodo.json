@@ -2,14 +2,14 @@
   "title": "Quantitative Superspecial Primes for QM Surfaces of Discriminant Six",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
-  "publication_date": "2026-12-30",
+  "version": "2.1.0",
+  "publication_date": "2026-12-31",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "For non-CM quaternionic Jacobians of discriminant six with a real moduli embedding, we prove a lower bound of exp(c log_2(x)/(log_3(x))^2) for the number of rational primes up to x admitting good superspecial reduction under interval-dependent local conditions at two and three. The logarithms are iterated. We obtain a degree-one moduli place and a prime congruence, an effective single-prime discriminant count and sharp collision bounds in a common binary lattice. Under Dirichlet GRH the exponent improves to c log_2(x)/log_3(x). OpenAI Codex assisted with derivations, literature checks, writing and verification.",
+  "description": "For non-CM quaternionic Jacobians of discriminant six with a real moduli embedding, we prove a lower bound of exp(c log_2(x)/(log_3(x))^2) for the number of rational primes up to x admitting good superspecial reduction under interval-dependent local conditions at two and three. The logarithms are iterated. We obtain a degree-one moduli place and a prime congruence, an effective single-prime discriminant count and sharp collision bounds in a common binary lattice. Assuming nonvanishing for primitive nonprincipal quadratic Dirichlet L-functions in Re z > 31/32, the exponent improves to c log_2(x)/log_3(x) and we can prescribe growing families of auxiliary quadratic signs. OpenAI Codex assisted with derivations, literature checks, writing and verification.",
   "license": "MIT",
   "keywords": [
     "superspecial reduction",

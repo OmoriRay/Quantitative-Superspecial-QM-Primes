@@ -744,12 +744,23 @@ def simultaneous():
             recompute(group, dual, tuple(prod(base.symbol(r, p) for p in subset) for r in basis),
                       (1,)*len(basis))
 
-    def patterns(block):
-        return {tuple(jacobi(hit*prod(part), p) for p in controls)
+    def patterns(block, primes=controls):
+        return {tuple(jacobi(hit*prod(part), p) for p in primes)
                 for j in range(len(block)+1) for part in combinations(block, j)}
 
     certify(group, patterns(basis), set(product((-1, 1), repeat=len(controls))),
             *(patterns(basis[:i]+basis[i+1:]) for i in range(len(basis))))
+    certify(group, patterns((), ()), {()}, patterns((), controls))
+    recompute(group, base.symbol(hit, hit), 0, base.symbol(hit, 5))
+    # The hit block covers the controls even for the all-positive product.
+    recompute(group, tuple(base.symbol(hit, p) for p in controls), (-1,)*4,
+              tuple(base.symbol(hit*hit, p) for p in controls))
+    def auxiliary(r):
+        return tuple(base.symbol(r, p) for p in (17, 41))
+
+    for r in (97, 193):
+        recompute(group, auxiliary(r), (-1, -1), auxiliary(73), auxiliary(241))
+
     def split_signs(a):
         return tuple(base.symbol(17*41*97*a, p) for p in controls)
 

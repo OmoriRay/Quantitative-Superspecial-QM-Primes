@@ -1,6 +1,6 @@
 # Quantitative Superspecial Primes for QM Surfaces of Discriminant Six
 
-Preprint v2.0.0, December 30, 2026.
+Preprint v2.1.0, December 31, 2026.
 
 **Sole responsible author** omoriray
 
@@ -44,7 +44,8 @@ even and ramified valuations.
 
 ## Conditional transfer and auxiliary splitting
 
-**Independent review of this extension is pending.** Theorems A-C
+The extension received an independent AI review, not formal peer review.
+Theorems A-C
 remain unconditional. Assume **(ZF)**, that every primitive
 nonprincipal quadratic Dirichlet L-function is nonzero for
 `Re z > 31/32`, at every height and conductor. This suffices to
@@ -139,9 +140,9 @@ forms, test local identities and check the four polynomials tabulated in
 [Baba and Granath, Section 3](https://archive.mpim-bonn.mpg.de/id/eprint/2687/1/preprint_2006_45.pdf#page=6). The four counts are
 
 ```text
-independent_recomputations=19217
-algebraic_identities=132330
-input_mutations=74079
+independent_recomputations=19221
+algebraic_identities=132331
+input_mutations=74086
 source_bindings=123
 ```
 
